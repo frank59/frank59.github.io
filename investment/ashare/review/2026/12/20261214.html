@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+2026-12-14 A股复盘 · 沪指涨0.10%报3632.59：电力涨停潮、汽车整车接棒，主线第35次切换</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #0f1419 100%);
+    color: #e8eef5; min-height: 100vh; padding: 24px; line-height: 1.6;
+  }
+  .container { max-width: 1500px; margin: 0 auto; }
+
+  .header { position: relative; overflow: hidden;
+    background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(245,158,11,0.16), rgba(168,85,247,0.10));
+    border: 1px solid rgba(16,185,129,0.35); border-radius: 20px; padding: 36px; margin-bottom: 24px; }
+  .header::before { content: ""; position: absolute; top: -80px; right: -60px; width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(16,185,129,0.35), rgba(16,185,129,0) 70%); border-radius: 50%; }
+  .header h1 { position: relative; font-size: 34px; font-weight: 700; margin-bottom: 10px;
+    background: linear-gradient(90deg, #34d399, #fbbf24, #c084fc);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .header .subtitle { position: relative; color: #cbd5e1; font-size: 15px; margin-bottom: 14px; }
+  .badges { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { display: inline-block; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .badge-success { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
+  .badge-warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+  .badge-source { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+  .badge-purple { background: rgba(168,85,247,0.16); color: #c084fc; border: 1px solid rgba(168,85,247,0.4); }
+  .badge-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+
+  .data-note { border: 1px dashed rgba(148,163,184,0.3); border-radius: 12px; padding: 18px 20px;
+    margin-bottom: 20px; background: rgba(15,23,42,0.5); color: #cbd5e1; font-size: 13px; line-height: 1.9; }
+  .data-note strong { color: #f1f5f9; }
+  .data-note.note-gap { margin-top: 14px; }
+  .data-note.note-gap-lg { margin-top: 20px; }
+  .data-note a { color: #7dd3fc; text-decoration: none; }
+  .data-note a:hover { text-decoration: underline; }
+  .ok { color: #6ee7b7; font-weight: 700; }
+  .warn-text { color: #fbbf24; font-weight: 700; }
+  .danger-text { color: #fca5a5; font-weight: 700; }
+  .info-text { color: #7dd3fc; font-weight: 700; }
+  .purple-text { color: #c084fc; font-weight: 700; }
+
+  .theme-banner { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(16,185,129,0.04));
+    border-left: 5px solid #10b981; border-top: 1px solid rgba(16,185,129,0.25);
+    border-right: 1px solid rgba(16,185,129,0.25); border-bottom: 1px solid rgba(16,185,129,0.25);
+    margin-bottom: 22px; }
+  .theme-banner .icon { font-size: 32px; line-height: 1; }
+  .theme-banner .text h3 { font-size: 19px; color: #f1f5f9; margin-bottom: 8px; }
+  .theme-banner .text p { font-size: 13.5px; color: #cbd5e1; line-height: 1.75; margin-bottom: 8px; }
+  .theme-banner.warn { background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(245,158,11,0.04));
+    border-left-color: #f59e0b; border-top-color: rgba(245,158,11,0.25);
+    border-right-color: rgba(245,158,11,0.25); border-bottom-color: rgba(245,158,11,0.25); }
+  .theme-banner.danger { background: linear-gradient(135deg, rgba(239,68,68,0.18), rgba(239,68,68,0.04));
+    border-left-color: #ef4444; border-top-color: rgba(239,68,68,0.25);
+    border-right-color: rgba(239,68,68,0.25); border-bottom-color: rgba(239,68,68,0.25); }
+
+  .section-title { font-size: 22px; font-weight: 700; margin: 32px 0 16px; padding-left: 14px;
+    border-left: 4px solid #34d399; color: #f1f5f9; }
+  .section-title.warn { border-left-color: #fbbf24; }
+  .section-title.info { border-left-color: #38bdf8; }
+  .section-title.danger { border-left-color: #ef4444; }
+  .section-title.ok { border-left-color: #34d399; }
+
+  .dashboard { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .index-card { position: relative; background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; transition: transform .2s, box-shadow .2s; }
+  .index-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+  .index-card.ok { border-top: 3px solid #34d399; }
+  .index-card.danger { border-top: 3px solid #f87171; }
+  .index-card.warn { border-top: 3px solid #fbbf24; }
+  .index-card.info { border-top: 3px solid #38bdf8; }
+  .index-card .tag { position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 6px; }
+  .index-card .tag.danger { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .index-card .tag.ok { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+  .index-card .tag.warn { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .index-card .name { color: #94a3b8; font-size: 13px; margin-bottom: 10px; padding-right: 80px; }
+  .index-card .value { font-size: 25px; font-weight: 800; color: #f1f5f9; letter-spacing: -0.5px; }
+  .index-card.danger .value { color: #f87171; }
+  .index-card.ok .value { color: #34d399; }
+  .index-card.warn .value { color: #fbbf24; }
+  .index-card .change { font-size: 14px; font-weight: 700; margin-top: 4px; color: #f87171; }
+  .index-card.ok .change { color: #34d399; }
+  .index-card.warn .change { color: #fbbf24; }
+  .index-card .label { font-size: 12px; color: #94a3b8; margin-top: 8px; line-height: 1.6; }
+
+  .market-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .market-stats > * { min-width: 0; }
+  .stat-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; transition: transform .2s, box-shadow .2s; }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.32); }
+  .stat-card.up { border-top: 3px solid #34d399; }
+  .stat-card.danger { border-top: 3px solid #f87171; }
+  .stat-card.warn { border-top: 3px solid #fbbf24; }
+  .stat-card.info { border-top: 3px solid #38bdf8; }
+  .stat-card .stat-name { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+  .stat-card .stat-value { font-size: 26px; font-weight: 800; color: #f1f5f9; }
+  .stat-card.up .stat-value { color: #34d399; }
+  .stat-card.danger .stat-value { color: #f87171; }
+  .stat-card.warn .stat-value { color: #fbbf24; }
+  .stat-card.info .stat-value { color: #38bdf8; }
+  .stat-card .stat-label { font-size: 12px; color: #94a3b8; margin-top: 8px; line-height: 1.65; }
+
+  .flow-table { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 8px 20px; margin-bottom: 16px; }
+  .flow-row { display: grid; grid-template-columns: 64px 1.3fr 0.95fr 1.5fr 1.7fr; gap: 10px;
+    align-items: center; padding: 13px 0; border-bottom: 1px dashed rgba(148,163,184,0.15); font-size: 14px; }
+  .flow-row:last-child { border-bottom: none; }
+  .flow-row.header { color: #94a3b8; font-size: 12px; font-weight: 700; border-bottom: 1px solid rgba(148,163,184,0.35); }
+  .flow-rank { width: 26px; height: 26px; border-radius: 50%; background: rgba(56,189,248,0.18);
+    color: #7dd3fc; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+  .flow-name { color: #f1f5f9; font-weight: 700; }
+  .flow-val { font-weight: 800; color: #34d399; font-variant-numeric: tabular-nums; }
+  .flow-val.out { color: #f87171; }
+  .flow-val.up { color: #34d399; }
+  .flow-val.warn { color: #fbbf24; }
+  .flow-val.down { color: #f87171; }
+  .flow-rank.out { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .flow-comment { color: #cbd5e1; font-size: 12.5px; line-height: 1.7; }
+
+  .mainlines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mainlines > * { min-width: 0; }
+  .mainline-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; border-top: 3px solid #34d399; transition: transform .2s, box-shadow .2s; }
+  .mainline-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+  .mainline-card.danger { border-top-color: #f87171; }
+  .mainline-card.warn { border-top-color: #fbbf24; }
+  .mainline-rank { font-size: 11px; font-weight: 800; color: #7dd3fc; letter-spacing: 1px; margin-bottom: 6px; }
+  .mainline-title { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 10px; line-height: 1.45; }
+  .mainline-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+    background: rgba(16,185,129,0.16); color: #6ee7b7; margin: 0 6px 10px 0; }
+  .mainline-tag.danger { background: rgba(239,68,68,0.16); color: #fca5a5; }
+  .mainline-tag.warn { background: rgba(245,158,11,0.16); color: #fbbf24; }
+  .mainline-card p { font-size: 13px; color: #cbd5e1; line-height: 1.8; margin-bottom: 8px; overflow-wrap: anywhere; }
+  .mainline-card b { color: #f1f5f9; }
+  .timeline { background: rgba(15,23,42,0.6); border-radius: 10px; padding: 12px 14px; margin: 10px 0;
+    font-size: 12.4px; color: #cbd5e1; line-height: 1.85; border-left: 3px solid rgba(148,163,184,0.35);
+    overflow-wrap: anywhere; word-break: break-word; }
+  .timeline .tl-head { font-size: 11px; font-weight: 800; color: #94a3b8; letter-spacing: .5px; margin-bottom: 6px; }
+  .timeline .dir-up { color: #6ee7b7; font-weight: 800; }
+  .timeline .dir-hold { color: #fbbf24; font-weight: 800; }
+  .timeline .dir-down { color: #fca5a5; font-weight: 800; }
+  .timeline .dir-cut { color: #c084fc; font-weight: 800; }
+  .stock-pool { font-size: 12px; color: #94a3b8; margin-top: 8px; overflow-wrap: anywhere; }
+  .stock-pool b { color: #7dd3fc; }
+
+  .ladder { display: flex; flex-direction: column; gap: 12px; }
+  .ladder-row { display: flex; gap: 14px; align-items: flex-start; background: rgba(30,41,59,0.6);
+    border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 16px 18px; }
+  .ladder-tag { flex: 0 0 96px; text-align: center; font-size: 12px; font-weight: 800; padding: 6px 8px; border-radius: 8px; }
+  .ladder-tag.lv-1 { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .ladder-tag.lv-2 { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .ladder-tag.lv-3 { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+  .ladder-tag.lv-4 { background: rgba(168,85,247,0.18); color: #c084fc; }
+  .ladder-tag.lv-dt { background: rgba(239,68,68,0.28); color: #fca5a5; }
+  .ladder-tag.lv-lt { background: rgba(56,189,248,0.10); color: #7dd3fc; }
+  .ladder-body { font-size: 13px; color: #cbd5e1; line-height: 1.85; }
+  .ladder-body b { color: #f1f5f9; }
+
+  .etf-table { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 8px 20px; }
+  .etf-row { display: grid; grid-template-columns: 56px 1.4fr 0.9fr 1.1fr 1.6fr; gap: 10px; align-items: center;
+    padding: 13px 0; border-bottom: 1px dashed rgba(148,163,184,0.15); font-size: 14px; }
+  .etf-row:last-child { border-bottom: none; }
+  .etf-row.header { color: #94a3b8; font-size: 12px; font-weight: 700; border-bottom: 1px solid rgba(148,163,184,0.35); }
+  .etf-rank { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 800; }
+  .etf-rank.up { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+  .etf-rank.down { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .etf-val { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .etf-val.up { color: #34d399; }
+  .etf-val.down { color: #f87171; }
+  .etf-name { color: #f1f5f9; font-weight: 700; }
+  .etf-code { color: #94a3b8; font-size: 12px; }
+  .etf-comment { color: #cbd5e1; font-size: 12.5px; }
+
+  .fin-table { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 8px 20px; }
+  .fin-row { display: grid; grid-template-columns: 1.15fr 1.55fr 2.3fr; gap: 12px; align-items: start;
+    padding: 14px 0; border-bottom: 1px dashed rgba(148,163,184,0.15); font-size: 13px; }
+  .fin-row:last-child { border-bottom: none; }
+  .fin-row.header { color: #94a3b8; font-size: 12px; font-weight: 700; border-bottom: 1px solid rgba(148,163,184,0.35); }
+  .fin-name { color: #f1f5f9; font-weight: 700; line-height: 1.6; }
+  .fin-val { color: #cbd5e1; line-height: 1.7; }
+  .fin-val.up { color: #6ee7b7; }
+  .fin-val.down { color: #fca5a5; }
+  .fin-val.warn { color: #fbbf24; }
+  .fin-val.info { color: #7dd3fc; }
+  .fin-comment { color: #cbd5e1; line-height: 1.75; }
+
+  .conclusion { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px 22px; border-left: 3px solid #ef4444; margin-bottom: 14px; }
+  .conclusion.ok { border-left-color: #34d399; }
+  .conclusion.warn { border-left-color: #fbbf24; }
+  .conclusion.info { border-left-color: #38bdf8; }
+  .conclusion-title { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 12px; }
+  .conclusion-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .conclusion-item:last-child { margin-bottom: 0; }
+  .conclusion-item .num { flex: 0 0 20px; height: 20px; border-radius: 50%; background: #ef4444; color: #fff;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 3px; }
+  .conclusion.ok .conclusion-item .num { background: #10b981; }
+  .conclusion.warn .conclusion-item .num { background: #f59e0b; }
+  .conclusion.info .conclusion-item .num { background: #0ea5e9; }
+  .conclusion-item p { font-size: 13.5px; color: #cbd5e1; line-height: 1.8; }
+  .conclusion-item p b { color: #f1f5f9; }
+
+  .conflict-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .conflict-grid > * { min-width: 0; }
+  .conflict-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; }
+  .conflict-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 12px; }
+  .view-a, .view-b { border-radius: 10px; padding: 12px 14px; font-size: 12.8px; line-height: 1.8; margin-bottom: 10px; }
+  .view-a { background: rgba(16,185,129,0.08); border-left: 3px solid #10b981; color: #cbd5e1; }
+  .view-b { background: rgba(239,68,68,0.08); border-left: 3px solid #ef4444; color: #cbd5e1; }
+  .view-a b, .view-b b { color: #f1f5f9; }
+  .verdict { background: rgba(168,85,247,0.10); border-left: 3px solid #a855f7; border-radius: 10px;
+    padding: 12px 14px; font-size: 12.8px; line-height: 1.8; color: #e8eef5; }
+  .verdict b { color: #c084fc; }
+
+  .signal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+  .signal-grid > * { min-width: 0; }
+  .signal-card { position: relative; background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; border-left: 4px solid #38bdf8; }
+  .signal-card .signal-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 10px; }
+  .signal-card p { font-size: 13px; color: #cbd5e1; line-height: 1.8; }
+  .signal-card b { color: #7dd3fc; }
+  .signal-card.warn { border-left-color: #fbbf24; }
+  .signal-card.warn b { color: #fbbf24; }
+  .signal-card.danger { border-left-color: #ef4444; }
+  .signal-card.danger b { color: #fca5a5; }
+
+  .strategy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .strategy-grid > * { min-width: 0; }
+  .strategy-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; border-left: 4px solid #34d399; }
+  .strategy-card.warn { border-left-color: #fbbf24; }
+  .strategy-card.danger { border-left-color: #ef4444; }
+  .strategy-card.info { border-left-color: #38bdf8; }
+  .strategy-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 10px; }
+  .strategy-list { list-style: none; }
+  .strategy-list li { font-size: 13px; color: #cbd5e1; line-height: 1.8; padding-left: 16px; position: relative; margin-bottom: 5px; }
+  .strategy-list li::before { content: "▶"; position: absolute; left: 0; font-size: 9px; color: #64748b; top: 5px; }
+  .strategy-list li b { color: #f1f5f9; }
+
+  .footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 32px; padding: 16px;
+    border-top: 1px solid rgba(148,163,184,0.10); line-height: 2; }
+
+  .flow-row.header, .etf-row.header, .fin-row.header {
+    background: none; border: none; border-bottom: 1px solid rgba(148,163,184,0.35);
+    border-radius: 0; padding: 13px 0; margin-bottom: 0; position: static; overflow: visible;
+  }
+  .flow-row.header::before, .etf-row.header::before, .fin-row.header::before { content: none; }
+
+  @media (max-width: 1024px) {
+    .dashboard { grid-template-columns: repeat(2, 1fr); }
+    .market-stats { grid-template-columns: repeat(2, 1fr); }
+    .signal-grid, .mainlines { grid-template-columns: 1fr; }
+    .conflict-grid, .strategy-grid { grid-template-columns: 1fr; }
+    .fin-row, .flow-row, .etf-row { grid-template-columns: 1fr; }
+    .ladder-row { flex-direction: column; }
+    .ladder-tag { flex: none; align-self: flex-start; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 22px; }
+    .header h1 { font-size: 24px; }
+    .dashboard, .market-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔀 2026-12-14 A股复盘 · 沪指涨 0.10% 报 3,632.59：电力涨停潮、汽车整车接棒，主线第 35 次切换</h1>
+    <div class="subtitle">沪指 +0.10% 报 3,632.59 · 深成 +0.60% 报 10,748.88 · 创业板 +0.25% 报 2,322.64 · 科创50 -1.10% 报 1,333.12 · 北证50 +1.22% 报 820.63 · 沪深300 +0.21% 报 3,998.25 ｜ 全市场成交 14,990 亿（缩量 2,258 亿）｜ 涨 3,743 / 跌 1,672 / 平 166 ｜ 涨停 50 / 跌停 6 / 炸板 42</div>
+    <div class="badges">
+      <span class="badge badge-success">🟢 涨 3,743 只 · 上涨占比 67.1%</span>
+      <span class="badge badge-success">🟢 电力链涨停 11 只 · 电网设备 3 只</span>
+      <span class="badge badge-danger">⚠️ 封板率 54.3% · 首次跌破 60% 纪律线</span>
+      <span class="badge badge-purple">🔀 主线横向切换 · 消费防御 → 汽车整车</span>
+      <span class="badge badge-warning">🟡 主力净流出 89.10 亿 · TMT -86.56 亿</span>
+      <span class="badge badge-danger">⚠️ 科创50 -1.10% · 科技链连续三日退潮</span>
+      <span class="badge badge-source">📅 数据日期 2026-12-14（周一收盘）</span>
+      <span class="badge badge-source">📊 同花顺 / 腾讯 / 新浪 / 东方财富 / 证券时报</span>
+    </div>
+  </div>
+  <div class="data-note">
+    <strong>📌 数据口径与双源验证：</strong><br>
+    ✅ 五大指数收盘点位与涨跌幅经 <span class="ok">腾讯行情（qt.gtimg.cn）+ 同花顺 A股收评</span> 双源核对，逐位一致（沪 3,632.59 / 深 10,748.88 / 创 2,322.64 / 科创50 1,333.12 / 北证50 820.63 / 沪深300 3,998.25），涨跌幅亦逐位一致（+0.10% / +0.60% / +0.25% / -1.10% / +1.22% / +0.21%）。<br>
+    ✅ 成交额三源对账：<span class="ok">腾讯沪 7,144.33 亿 + 深 7,751.13 亿 = 沪深两市 14,895.46 亿；新浪全市场扫描 5,581 只样本合计 14,979.52 亿</span>，与同花顺「全市场成交额 14,990 亿」三源吻合（最大偏差 0.07%）。缩量幅度按同花顺口径为 2,258 亿（-13.1%），与 D-1 的 17,247 亿自洽（14,990 + 2,258 = 17,248）。<br>
+    ✅ 涨跌家数：<span class="ok">新浪全市场扫描 5,581 只样本（hs_a，含北交所）得 涨 3,743 / 跌 1,672 / 平 166，上涨占比 67.1%</span>，与同花顺「全市场超 3700 只个股上涨」、新浪收盘快讯「全市场超 3700 只个股上涨」三源一致。<br>
+    ✅ 涨停 / 跌停 / 炸板：<span class="ok">东方财富涨停池 tc=50、跌停池 tc=6、炸板池 tc=42，封板率 50 / (50 + 42) = 54.3%（D-1 为 79.2%、D-2 为 65.2%）</span> —— 连续两日下滑，且<span class="danger-text">今日首次跌破 D-1 纪律设定的 60% 降仓阈值</span>。<br>
+    ✅ 板块涨跌：<span class="ok">新浪行业口径 49 个行业全量扫描，42 涨 7 跌</span>（电力行业 +2.26% 居首、酒店旅游 -1.06% 居末）；同花顺概念口径涨幅居前为汽车整车 / 电网设备 / 电力 / 猪肉 / 中药，跌幅居前为光刻机 / 半导体 / 量子科技 / 电子身份证 / 软件开发 —— 两套口径<b>归类不同名、不可直接等同</b>，凡背离处已在模块④单独标注。<br>
+    ✅ 主力资金两套独立口径：<span class="ok">同花顺概念口径 TOP3（储能 +34.72 亿 / 同花顺漂亮100 +32.39 亿 / 绿色电力 +32.09 亿）</span> 与 <span class="ok">新浪资金口径（储能净流入 41.42 亿居全市场第一，同列净流入的还有海上风电、新能源车；TMT 净流出 86.56 亿居首）</span> 同向确认「资金在电力 / 储能 / 新能源车，撤离在科技链」，已在模块③分列。<br>
+    ✅ 非同源第二来源补强：<span class="ok">证券时报</span>当日多篇报道独立确认「电力板块掀起涨停潮」「汽车产业链与电力设备板块双双大涨」；<span class="ok">新浪 7×24</span>收盘快讯给出主力资金与 ETF 成交分项、猪肉现货价与财政补贴金额。<br>
+    ⚠️ <span class="warn-text">数据缺口</span>：① 东方财富 <code>push2.eastmoney.com</code> 行情域名本次抓取全程阻断（连接层无响应），申万一级行业「上涨/下跌家数」与板块主力净流入（f62）逐板块扫描未取到，申万口径以新浪行业替代并在模块②③标注；② 涨停晋级率未取到，沿用 D-1 的封板率作为替代观察指标；③ 北向资金自 2024-08 起改季度披露，当日无数据；④ ETF 两市总成交额与分类型成交额取自新浪快讯单一口径（5,323.54 亿），未取到板池口径；⑤ 港股汽车链收盘涨跌幅取自腾讯行情（港股代码口径），证券时报 13:11 报道为盘中口径，两者可能有偏差。<br>
+    🔴 <span class="danger-text">主线条目准入沿用「三口径背离判据」</span>：同花顺归类 + 新浪板块涨跌幅 + 涨跌家数三者须同向；涨少跌多或板块近乎平盘者不升格为主线，只写入资金表 / 结论 / 规避。今日据此<b>剔除 1 个同花顺涨幅居前方向</b>（中药 —— 新浪生物制药 +1.72% 虽同向，但 155 只成分中「中药」无独立行业节点，广度不可得，仅写入模块④主线 03 与模块⑦催化，不单独占主线位）。
+  </div>
+  <div class="theme-banner">
+    <div class="icon">🔀</div>
+    <div class="text">
+      <h3>核心定性：主线第 35 次横向切换 —— 极端天气把电力推上「涨停潮」，汽车整车接棒成为新主线，而消费防御链出现「个股冒充板块」的退潮</h3>
+      <p>① <b>指数窄幅震荡、个股普涨</b>：五指数四涨一跌（沪 +0.10% / 深 +0.60% / 创 +0.25% / 北证50 +1.22% / 沪深300 +0.21%），唯一收绿的是科创50 -1.10%；全市场 <b>涨 3,743 / 跌 1,672 / 平 166</b>，上涨占比 <b>67.1%</b>（D-1 为 52.4%、D-2 为 83.7%）；新浪 49 个行业中 <b>42 涨 7 跌</b> —— 广度回到 D-2 水平附近。分时形态是「低开高走、尾盘温和收高」，并非 D-1 的深 V 反转。</p>
+      <p>② <b>电力是「涨停潮」而非单点爆发</b>：新浪电力行业 <b>+2.26%（涨 51 / 跌 8 / 平 3，上涨占比 82.3%）</b>、发电设备 +1.50%（涨 47 / 跌 11）、供水供气 +1.72%；东财涨停池中<b>电力 8 只 + 电网设备 3 只 = 11 只</b>涨停（大连热电、杭州热电、华电辽能、华电能源、豫能控股、金开新能、闽东电力、华光环能 + 望变电气、顺钠股份、新特电气）；概念端碳交易 +2.57%、风电 +1.96%、核电核能 +1.59%、智能电网 +0.72% 同步领涨 —— <b>涨幅、家数、涨停、资金四口径同时通过</b>。</p>
+      <p>③ <b>汽车整车接棒成为新主线，且是 A 股 + 港股内外共振</b>：同花顺收评「<b>汽车整车板块全天表现强势</b>，海马汽车、长城汽车涨停，江铃汽车、比亚迪、江淮汽车、中通客车、中集车辆跟涨」，新浪汽车制造 <b>+1.68%（涨 76 / 跌 16 / 平 11，上涨占比 73.8%）</b>；港股收盘长城汽车 <b>+14.75%</b>、比亚迪股份 +5.97%、蔚来-SW +5.40%、小米集团 +4.90%、理想汽车 +4.44%、零跑汽车 +4.30%；<b>ETF 端 5 只港股通汽车ETF 集体占据涨幅榜前五</b>；主力资金口径<b>比亚迪净买入 8.72 亿元居全市场首位</b>。</p>
+      <p>④ <b>但这仍是「存量腾挪」</b>：<span class="warn-text">今日主力资金全天净流出 89.10 亿</span>（新浪口径，较 D-1 的 -281.46 亿大幅收窄但仍为净流出），净流入只有储能 +41.42 亿 / 海上风电 / 新能源车，净流出则由 TMT -86.56 亿、芯片概念、融资融券包揽；全市场成交<b>缩量 2,258 亿（-13.1%）</b>至 14,990 亿；ETF 两市成交 5,323.54 亿、仅放量 64.65 亿，其中股票型 ETF 1,428.93 亿 —— <b>增量入场证据仍不足</b>。</p>
+      <p>⑤ <b>接力质量塌陷是今日最该警惕的信号</b>：涨停 50 只、炸板 <b>42 只</b>、封板率 <b>54.3%</b>（D-1 79.2% → D-2 65.2% → 今日 54.3%），连续两日下滑且今日首次跌破 D-1 纪律设定的 60% 阈值 → 按纪律「<b>整体降仓一档</b>」。梯队为 6 板仅 1 只（西安饮食 6 连板）、4 板 1 只（华新精科）、3 板 3 只、2 板 10 只、首板 35 只；且<b>一鸣食品（3 连板）封单仅 1,143 万、云鼎科技（2 连板）成交 9.84 亿而封单 3,656 万</b> —— 高标质量明显走弱。</p>
+      <p>⑥ <b>消费防御链退潮并转为「个股冒充板块」</b>：新浪酒店旅游 <b>-1.06%（涨 11 / 跌 21 / 平 3）</b> —— 由 D-1 的 +1.99% 直接转为板块下跌，峨眉山A +4.30% 炸板（成交 25.81 亿）、张家界 -6.21%、云南旅游 -4.96%、宋城演艺 -3.59%，仅西安饮食（6 连板）、一鸣食品、祥源文旅三只个股维持涨停；小家电同步走弱（北鼎股份 -0.89%、欧圣电气 -2.38%、家电ETF博时(159730) -2.16%）；银行红利亦全线回落（工商银行 -1.68%、建设银行 -2.20%、中国银行 -2.41%）。</p>
+    </div>
+  </div>
+
+  <div class="theme-banner warn">
+    <div class="icon">🟡</div>
+    <div class="text">
+      <h3>风险提示：D-1 的「封板率跌破 60% 则整体降仓一档」纪律今日首次触发，且半导体量能证伪条件连续第 2 日未解除 —— 总仓位须降一档</h3>
+      <p>① <b>纪律触发（最硬的一条）</b>：D-1 设立「封板率跌破 60% 则整体降仓一档，连续两日不回升则降至半仓」，今日封板率 <b>54.3%</b>、连续两日下行（D-1 79.2% → 今日 54.3%）→ <b>触发整体降仓一档</b>；若明日封板率仍低于 60%，则按纪律降至半仓。</p>
+      <p>② <b>D-1 的量能证伪条件仍未解除</b>：中际旭创 300308 成交 <b>124.19 亿</b>、新易盛 300502 成交 <b>101.68 亿</b>，均未缩量至 100 亿以下 —— 科技链在条件解除前只做半程仓位；叠加今日科创50 -1.10%、四川长虹 600839 -8.76%（成交 50.53 亿）、寒武纪 688256 -2.77%（成交 72.79 亿、<b>股价时隔 12 个交易日重回千元下方</b>），科技链<b>继续维持清零</b>。</p>
+      <p>③ <b>D-1 列出的五条关键时点已兑现三条</b>：珠海航展 12-13 闭幕（飞机制造 +0.67%、军工航天 +0.44%、卫星导航 -0.38%，催化窗口确认关闭）、12-11 IEA 原油月报（ICE 布油 12-11 跌破 <b>85 美元/桶、单日 -6.29%</b>，今日商品期货全线杀跌：甲醇 -6.01%、瓶片 -5.71%、PTA -5.10%）、中央经济工作会议「六张网」政策线索（电力 / 电网今日涨停潮的制度性底）。<b>尚未兑现</b>：12 月中下旬美联储会议、12-15 欧盟 FSD 表决 —— 外围与政策变量仍在窗口内，波动率不会收敛。</p>
+    </div>
+  </div>
+  <div class="section-title">📊 一、五大核心指数表现</div>
+  <div class="dashboard">
+    <div class="index-card ok">
+      <div class="tag ok">权重</div>
+      <div class="name">上证指数（000001）</div>
+      <div class="value">3,632.59</div>
+      <div class="change">+3.49 · +0.10%</div>
+      <div class="label">低开 3,630.06 后震荡走高，最高 3,648.41、最低 3,622.70，振幅 0.71% 为近一周最低；全日成交 7,144.33 亿 —— 「窄幅震荡收涨 0.1%」</div>
+    </div>
+    <div class="index-card ok">
+      <div class="tag ok">深市</div>
+      <div class="name">深证成指（399001）</div>
+      <div class="value">10,748.88</div>
+      <div class="change">+64.52 · +0.60%</div>
+      <div class="label">最低 10,681.53 后一路走高，最高 10,859.45，振幅 1.67%；成交 7,751.13 亿 —— 新能源车与电网设备权重贡献主要涨幅</div>
+    </div>
+    <div class="index-card warn">
+      <div class="tag warn">成长</div>
+      <div class="name">创业板指（399006）</div>
+      <div class="value">2,322.64</div>
+      <div class="change">+5.68 · +0.25%</div>
+      <div class="label">⚠️ 早盘冲高至 2,352.91（+1.56%）后回落，最低 2,303.17，振幅 2.15%；成交 3,330.86 亿 —— 冲高回落，赚钱效应由创业板转向主板与北证</div>
+    </div>
+    <div class="index-card danger">
+      <div class="tag danger">硬科技</div>
+      <div class="name">科创50（000688）</div>
+      <div class="value">1,333.12</div>
+      <div class="change">-14.85 · -1.10%</div>
+      <div class="label">⚠️ 全天唯一收绿的宽基指数，自高点 1,355.63 回落 1.66%；成交 998.17 亿；光刻机 / 半导体 / 量子科技 / 软件开发跌幅居前，科技链连续第三个交易日退潮</div>
+    </div>
+    <div class="index-card ok">
+      <div class="tag ok">小微盘</div>
+      <div class="name">北证50（899050）</div>
+      <div class="value">820.63</div>
+      <div class="change">+9.87 · +1.22%</div>
+      <div class="label">全市场涨幅第一的宽基指数，成交 95.92 亿；小微盘弹性显著强于主板（沪指仅 +0.10%），反映风险偏好抬升但未外溢至科技权重</div>
+    </div>
+  </div>
+  <div class="section-title info">💰 二、市场交易与资金信号</div>
+  <div class="market-stats">
+    <div class="stat-card up">
+      <div class="stat-name">三市成交额</div>
+      <div class="stat-value">14,990 亿</div>
+      <div class="stat-label">沪深 14,895.46 亿（腾讯口径）+ 北证 95.92 亿；较 D-1 <b>缩量 2,258 亿（-13.1%）</b>，为近五个交易日最大缩量</div>
+    </div>
+    <div class="stat-card up">
+      <div class="stat-name">上涨个股数</div>
+      <div class="stat-value">3,743</div>
+      <div class="stat-label">跌 1,672 / 平 166，上涨占比 <b>67.1%</b>（D-1 为 52.4%）；涨停 50、跌停 6、炸板 42，封板率 <b>54.3%</b></div>
+    </div>
+    <div class="stat-card up">
+      <div class="stat-name">领涨 vs 领跌</div>
+      <div class="stat-value">42 : 7</div>
+      <div class="stat-label">新浪 49 个行业中 42 涨 7 跌；领涨 <b>电力行业 +2.26%</b>（涨 51 / 跌 8），领跌 <b>酒店旅游 -1.06%</b>（35 只中跌 21）</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-name">ETF 领涨 vs 领跌</div>
+      <div class="stat-value">港股通汽车 / 能源化工</div>
+      <div class="stat-label">领涨 港股通汽车ETF(159186) <b>+6.11%</b>（5 只港股汽车 ETF 占涨幅榜前五）；领跌 能源化工ETF(159981) <b>-3.77%</b>；ETF 两市成交 5,323.54 亿、<b>放量 64.65 亿</b>，股票型仅 1,428.93 亿</div>
+    </div>
+  </div>
+  <div class="section-title">💵 三、主力资金净流入板块 TOP3</div>
+  <div class="flow-table">
+    <div class="flow-row header">
+      <div>排名</div><div>板块</div><div>主力净流入</div><div>口径 · 板块表现</div><div>备注</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank">NO.1</div>
+      <div class="flow-name">储能</div>
+      <div class="flow-val">+34.72 亿</div>
+      <div class="flow-comment">同花顺概念口径 · 板块内 <b>15 股涨停</b>、686 股上涨</div>
+      <div class="flow-comment">今日资金第一去处；新浪资金口径储能净流入 <b>41.42 亿</b> 同列全市场第一 —— <b>两套独立口径同向</b>，且涨停家数居全部概念第一</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank">NO.2</div>
+      <div class="flow-name">同花顺漂亮100</div>
+      <div class="flow-val">+32.39 亿</div>
+      <div class="flow-comment">同花顺概念口径 · 板块内 1 股涨停、76 股上涨</div>
+      <div class="flow-comment">宽基成分指数口径，内含大量今日领涨的电力 / 电网设备个股，<b>并非独立题材</b>，不升格为主线条目</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank">NO.3</div>
+      <div class="flow-name">绿色电力</div>
+      <div class="flow-val">+32.09 亿</div>
+      <div class="flow-comment">同花顺概念口径 · 板块内 <b>14 股涨停</b>、347 股上涨</div>
+      <div class="flow-comment">涨停家数与储能同属最高档；与新浪口径「新能源车 / 海上风电净流入」同向，共同指向电力与新能源承接</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank">交叉验证</div>
+      <div class="flow-name">储能（新浪资金口径）</div>
+      <div class="flow-val">+41.42 亿</div>
+      <div class="flow-comment">新浪资金口径 · 全市场净流入板块第 1</div>
+      <div class="flow-comment">与同花顺概念口径 TOP1 构成<b>第二来源交叉验证</b>；同列净流入的还有海上风电、新能源车</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank">交叉验证</div>
+      <div class="flow-name">新能源车 / 海上风电（新浪资金口径）</div>
+      <div class="flow-val">净流入前列</div>
+      <div class="flow-comment">新浪资金口径 · 净流入板块前三</div>
+      <div class="flow-comment">与同花顺「汽车整车列涨幅居前第一」同向；个股端<b>比亚迪净买入 8.72 亿元居全市场首位</b>，五洲新春、天孚通信、东方海洋亦居净流入前列</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank out">流出</div>
+      <div class="flow-name">TMT / 芯片概念</div>
+      <div class="flow-val out">-86.56 亿</div>
+      <div class="flow-comment">新浪资金口径 · 净流出板块第 1</div>
+      <div class="flow-comment">与科创50 -1.10%、四川长虹 -8.76%、寒武纪 -2.77% 相互印证，<b>科技链为主力主动减仓</b>；华胜天成净卖出 8.90 亿居个股首位</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank out">总额</div>
+      <div class="flow-name">主力资金（全市场）</div>
+      <div class="flow-val out">-89.10 亿</div>
+      <div class="flow-comment">新浪资金口径 · 全天主力资金净流出</div>
+      <div class="flow-comment">TOP3 合计净流入 99.20 亿已超过全市场净流出总额（两套口径不可直接相加，仅作趋势比较）—— 说明资金<b>在换方向而非全面撤离</b>，但较 D-1 的 -281.46 亿已明显收敛</div>
+    </div>
+  </div>
+  <div class="section-title">🎯 四、今日主线板块与逻辑</div>
+  <div class="mainlines">
+    <div class="mainline-card">
+      <div class="mainline-rank">主线 01 · 🔼 升（自试仓升格为确认主线）</div>
+      <div class="mainline-title">电力 / 电网设备 / 绿色电力：电力行业 +2.26%（涨 51 / 跌 8）、涨停 11 只、储能主力净流入 +34.72 亿居首 —— 涨幅 · 家数 · 涨停 · 资金四口径首次同时通过</div>
+      <div class="mainline-tag">主线升格</div>
+      <div class="mainline-tag">涨停潮</div>
+      <div class="mainline-tag">双口径确认</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-10（D-2）</b>：<span class="dir-down">未入主线</span> —— 当日 5 条主线为旅游及酒店 / 乳业食品白酒 / 半导体设备与存储 / 零售百货 / 防御走弱，电力与电网设备既不在主线也不在「防御走弱」清单，当日定性为「无资金聚焦」。<br>
+        <b>12-11（D-1）</b>：<span class="dir-cut">🔀 切 —— 新主线候选（试仓）</span> —— 同花顺主力净流入 TOP3 全部落在新能源与公用事业（动力电池回收 +15.32 亿 / 钠离子电池 +14.75 亿 / 绿色电力 +13.98 亿），新浪资金口径同步显示「净流入电力、公用事业」；新浪电力行业 +1.14%（62 只）、东财涨停池电力链 7 只涨停 —— 但 D-1 复盘明确定性为「资金新去处、尚无连续性验证，属第一天，按试仓 ≤ 8% 对待」。<br>
+        <b>12-14（今日）</b>：<span class="dir-up">🔼 升 —— 从试仓升级为确认主线，强度与广度同时抬升</span>：新浪电力行业 <b>+2.26%、涨 51 / 跌 8 / 平 3（上涨占比 82.3%）</b>、发电设备 +1.50%（涨 47 / 跌 11）、供水供气 +1.72%；东财涨停池 <b>电力 8 只 + 电网设备 3 只 = 11 只涨停</b>（大连热电 600719 +10.06%、杭州热电 605011 +10.03% 2 连板、华电辽能 600396 +9.99% 2 连板、华电能源 600726 +10.05%、豫能控股 001896 +9.98%、金开新能 600821 +9.98%、闽东电力 000993 +9.97%、华光环能 600475 +10.01%；望变电气 603191 +10.00% 3 连板、顺钠股份 000533 +9.97%、新特电气 301120 +19.98%）；概念端碳交易 +2.57%、风电 +1.96%、核电核能 +1.59%、智能电网 +0.72% 同步领涨；同花顺主力净流入 TOP1 <b>储能 +34.72 亿（15 股涨停、686 股上涨）</b>、TOP3 <b>绿色电力 +32.09 亿（14 股涨停、347 股上涨）</b>，新浪资金口径储能 +41.42 亿居全市场第一 —— <b>涨幅 + 涨跌家数 + 涨停家数 + 资金流向四口径全部通过</b>。
+      </div>
+      <p><b>现象 → 催化 → 个股</b>：<b>现象</b>——早盘电力与电网设备直接跳空高开高走（证券时报 13:11：「电力板块走强，杭州热电盘中拉升收获 2 连板，大连热电、华电辽能也走出 2 连板，华光环能、金开新能、豫能控股、华电能源涨停；电网设备方面望变电气 3 连板，中恒电气、四方股份、新特电气涨停」），午后再度加速（证券时报 14:31：闽东电力急拉后强势封板），全日呈现「<b>涨停潮</b>」而非单点脉冲。<b>催化</b>——① <b>极端天气是最直接的触发器</b>：12-14 6 时中央气象台同时发布暴雪蓝色预警、冰冻黄色预警、低温蓝色预警和大风蓝色预警，13—15 日中东部大范围雨雪冰冻，河南、湖北、陕西气温接近或跌破历史极值 —— 用电与供热需求短期内刚性抬升（证券时报·数据宝 14:36）；② <b>政策底延续</b>：中央经济工作会议提出引导金融机构加大对「<b>六张网</b>」建设支持力度，电力网与算力网正是电网设备与绿电的制度性支撑；③ <b>行业中期展望</b>：中金公司指出展望 2027 年特高压高景气延续，配用电等此前承压的细分环节有望迎来边际改善，看好内外需求共振、全球电力大周期开启、景气度或可持续至 2030 年。<b>个股</b>——电力链：华电辽能 600396（+9.99%，成交 10.20 亿）、闽东电力 000993（+9.97%，成交 10.91 亿）、华电能源 600726（+10.05%，成交 8.23 亿）、豫能控股 001896（+9.98%，成交 5.99 亿）、金开新能 600821（+9.98%，成交 4.58 亿）、杭州热电 605011（+10.03%，2 连板）、大连热电 600719（+10.06%，2 连板）、华光环能 600475（+10.01%）、大唐发电 601991（+6.83%，成交 29.32 亿）、西昌电力 600505（+7.50%，<b>炸板</b>，成交 6.86 亿）；电网设备链：望变电气 603191（+10.00%，3 连板，成交 5.39 亿）、顺钠股份 000533（+9.97%，成交 8.34 亿）、新特电气 301120（+19.98%，成交 5.26 亿）、双杰电气 300444（+13.67%，成交 8.60 亿）、迦南智能 300880（+10.32%）、汉缆股份 002498（+6.45%）、通光线缆 300265（+6.24%）、安靠智电 300617（+6.83%）、四方股份 601126（+6.51%，<b>炸板</b>，成交 14.41 亿）、中恒电气 002364（+10.00%，成交 0.80 亿）。</p>
+      <p>⚠️ <b>纪律提示</b>：① 该线已从 D-1 的「试仓 ≤ 8%」升格为<b>可持有并小幅加仓</b>，但因封板率跌破 60% 的纪律触发，<b>主线仓上限仍不超过 12%</b>；② 电力属公用事业、弹性有限，<b>不可用涨停家数线性外推涨幅</b>（大唐发电等权重仅 +6.83% 量级）；③ 电网设备与电力、储能（新能源）同属一条链，<b>不可当作三条独立主线叠加仓位</b>；④ 今日催化是「寒潮」这种 3—5 天级别的短期变量，持续性须以「明日是否仍有电力涨停 + 储能净流入能否延续」确认；⑤ 中金给出的电力景气延续时点在 2027—2030 年，属中期叙事，不构成短期催化。</p>
+    </div>
+
+    <div class="mainline-card">
+      <div class="mainline-rank">主线 02 · 🔀 切（自消费防御链）</div>
+      <div class="mainline-title">汽车整车 / 新能源车：长城汽车 +9.98% 涨停、海马汽车涨停，新浪汽车制造 +1.68%（涨 76 / 跌 16），港股汽车链收盘集体大涨 + 5 只港股通汽车 ETF 霸榜涨幅前五</div>
+      <div class="mainline-tag">新主线</div>
+      <div class="mainline-tag">内外共振</div>
+      <div class="mainline-tag">ETF 领涨确认</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-10（D-2）</b>：<span class="dir-down">未入主线</span> —— 当日主线为旅游及酒店 / 乳业食品白酒 / 半导体设备与存储 / 零售百货，汽车整车未入主线清单；当日唯一与汽车相关的表述是「汽车零部件（美众院通过禁止中国汽车进口法案，属逆政策交易）」列于规避项。<br>
+        <b>12-11（D-1）</b>：<span class="dir-down">未入主线</span> —— D-1 主线为电力绿电钠电电池回收 + 旅游及酒店 + 小家电；汽车仅以「汽车出海链（机动仓 3%–4%）」参与，且当时催化是「雷诺 × 吉利战略合作」的<b>港股映射</b>，A 股乘用车链并非主线，新浪汽车制造当日亦未进入涨幅前列。<br>
+        <b>12-14（今日）</b>：<span class="dir-cut">🔀 切 —— 从消费防御链切向汽车整车</span>：同花顺收评「<b>汽车整车板块全天表现强势</b>，海马汽车、长城汽车涨停，江铃汽车、比亚迪、江淮汽车、中通客车、中集车辆跟涨」；新浪汽车制造 <b>+1.68%、涨 76 / 跌 16 / 平 11（上涨占比 73.8%）</b>，领涨精锻科技 +20.00%；东财涨停池乘用车 2 只（长城汽车 601633 +9.98%、海马汽车 000572 +9.93%）+ 汽车零部件 4 只（精锻科技 300258 +20.00%、明新旭腾 605068 +9.99%、天博智能 603448 +10.01%、腾龙股份 603158 +9.95%）= 6 只；概念端特斯拉 +1.70%、华为汽车 +1.46%、固态电池 +1.58%、锂矿 +1.71%（领涨比亚迪）、充电桩 +1.61%、新能源 +0.80%；<b>ETF 端港股通汽车ETF 集体霸占涨幅榜前五</b>（159186 +6.11%、159210 +5.30%、520720 +5.15%、159239 +5.13%、159121 +5.00%）；港股收盘长城汽车 <b>+14.75%</b>、比亚迪股份 +5.97%、蔚来-SW +5.40%、小米集团 +4.90%、理想汽车 +4.44%、零跑汽车 +4.30%。
+      </div>
+      <p><b>🔀 切 —— 切换归因（消息面 / 资金面 / 结构面）</b>：<b>消息面</b>——① <b>商务部就约谈通用汽车等美国车企答记者问</b>（12-12 晚间）：「长期以来，中国政府欢迎美国车企来华投资兴业，并致力于提供稳定、公平和可预期的营商环境，使得所有外国企业能够在中国与中国企业、中国产品开展公平、公正的竞争」（券商中国 13:11）—— 政策面从 D-2 的「逆政策交易」<b>直接反转为制度性利好</b>；② <b>长城汽车公告收到海外税收政策补贴约 41.74 亿元，占公司最近一期经审计归母净利润的 42.31%</b>，计入 2026 年当期损益 —— 今日最硬的公司级催化；③ <b>奇瑞汽车与蔚来控股、江淮汽车、星丛云创、未来智车签署合资协议</b>，拟在中国境内新设合营企业从事纯电动乘用车相关技术研发、供应链管理服务等（上海市市场监督管理局口径）；④ <b>央行再提降准降息并支持中央汇金发挥「类平准基金」功能</b>（12-11 全国金融系统工作会议，何立峰：健全用好资本市场稳市机制）—— 汽车作为对流动性与消费政策最敏感的板块获得额外推力。<b>资金面</b>——主力资金口径中<b>比亚迪净买入 8.72 亿元位居全市场首位</b>，五洲新春、天孚通信、东方海洋亦居净流入前列 —— 汽车链与电力链共同构成今日资金的两大承接方向，而 TMT 净流出 86.56 亿则是对位的科技端撤离。<b>结构面</b>——港股汽车链收盘集体大涨，A 股乘用车与零部件形成<b>内外共振</b>；但需注意 5 只港股通汽车 ETF 同时占据涨幅榜前五，而<b>A 股汽车整车并无同规模 ETF 跟涨</b> —— 说明今日的增量配置主要发生在港股映射工具上，A 股本体的资金属性仍需验证。</p>
+      <p><b>核心个股</b>：长城汽车 601633（<b>+9.98%</b>，成交 7.29 亿）、海马汽车 000572（+9.93%，成交 3.82 亿）、江铃汽车 000550（+6.09%）、比亚迪 002594（<b>+5.17%</b>，成交 59.29 亿、全市场成交额居前）、江淮汽车 600418（+4.76%，成交 23.39 亿）、中通客车 000957（+3.33%）；零部件：精锻科技 300258（<b>+20.00%</b>）、舜宇精工 920906（+17.71%，<b>炸板</b>）、丰立智能 301368（+13.66%，<b>炸板</b>）、双杰电气 300444（+13.67%）、益坤电气 920222（+17.78%）、明新旭腾 605068（+9.99%）、浙江荣泰 603119（+9.99%，<b>炸板</b>，成交 21.27 亿）、天博智能 603448（+10.01%）、腾龙股份 603158（+9.95%）、德赛西威 002920（+8.25%，<b>炸板</b>，成交 13.24 亿）。</p>
+      <p>⚠️ <b>纪律提示</b>：① 今日是汽车主线的<b>第一天</b>（D-2 / D-1 均未入主线），且催化来自政策与公司公告而非产业数据，按<b>试仓（≤ 6%）</b>对待，确认条件为「明日汽车整车是否仍在涨幅居前 + 比亚迪等权重能否维持净买入」；② 港股汽车 ETF 涨幅远高于 A 股本体，<b>参与工具上港股优于 A 股</b>，且 12-15 欧盟 FSD 表决前不加仓；③ 汽车零部件与整车今日同属一条链，不叠加仓位；④ 精锻科技 20cm 涨停后浙江荣泰、舜宇精工、丰立智能、德赛西威<b>全部炸板</b> —— 机器人与零部件链的封板质量差，弹性高但接力风险大。</p>
+    </div>
+
+    <div class="mainline-card warn">
+      <div class="mainline-rank">主线 03 · 🔼 升（自农业支线）</div>
+      <div class="mainline-title">猪肉 / 养殖业：东瑞股份 +10.02% 涨停，新浪猪肉概念 +0.93%（21 家）、农林牧渔 +0.74%（涨 45 / 跌 12），猪价现货跳涨 + 财政越冬资金双催化</div>
+      <div class="mainline-tag">现货价格验证</div>
+      <div class="mainline-tag">财政补贴</div>
+      <div class="mainline-tag warn">跟随型主线</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-10（D-2）</b>：<span class="dir-up">跟涨</span> —— D-1 报告将农林牧渔 +2.09%（涨 56 / 跌 3）记为消费链反包的组成部分（主线 02 乳业 / 食品饮料 / 白酒），农业方向当时以「跟涨支线」定位，未单独升格主线；当日同花顺收评的猪肉方向无独立热点条目。<br>
+        <b>12-11（D-1）</b>：<span class="dir-up">跟涨（强度回落）</span> —— D-1 主线为电力绿电钠电电池回收与消费扩散，农业被列为 D-1 主线 04 的「粮食 / 造纸 / 乳业」机动仓组成部分，金健米业涨停但农林牧渔仅录得 +1.37%（64 只），当日定性为「消费链内部的机动支线」。<br>
+        <b>12-14（今日）</b>：<span class="dir-up">🔼 升 —— 从机动支线升格为主线组成部分</span>：同花顺收评涨幅居前第五为<b>猪肉</b>，「东瑞股份涨停，华统股份、唐人神、天邦食品、双汇发展、禾丰股份跟涨」；新浪概念口径猪肉 <b>+0.93%（21 家）</b>、农林牧渔 <b>+0.74%、涨 45 / 跌 12 / 平 7</b>；东财涨停池养殖业 1 只（东瑞股份 001201 +10.02%）；概念端鸡肉 +1.90%（领涨华统股份）；<b>农业农村部 12-14 监测的全国农产品批发市场猪肉平均价格 15.36 元/公斤，较上周五上升 2.3%</b>。
+      </div>
+      <p><b>现象 → 催化 → 个股</b>：<b>现象</b>——猪肉是今日涨幅居前中<b>唯一同时具备价格验证与政策补贴</b>的方向：现货价格已实际跳涨（12-14 较上周五 +2.3%），叠加财政部与农业农村部下达中央财政农业生产防灾救灾资金 5.23 亿元、专门支持内蒙古、西藏、青海等 8 个牧区省开展越冬饲草料储备 —— 供给端与需求端同向收紧。<b>催化</b>——① <b>期货研报口径</b>：中泰期货 12-12 研报称周末受雨雪天气因素叠加西南腌腊需求提升影响，生猪现货价格上涨、市场情绪高涨；永安期货 12-14 研报称周末现货跳涨，出栏缩量叠加需求增量及部分区域雨雪天气运输受阻驱动；② <b>现货与政策双验证</b>：农业农村部 12-14「农产品批发价格 200 指数」116.01、比上周五上升 1.20 点，菜篮子产品批发价格指数 116.40、上升 1.39 点，猪肉均价 15.36 元/公斤、上升 2.3%（同周鸡蛋 9.05 元/公斤下降）；③ <b>财政越冬资金</b>：财政部会同农业农村部下达 5.23 亿元支持 8 个牧区省越冬饲草料储备，助力畜牧业生产平稳越冬。<b>个股</b>——东瑞股份 001201（<b>+10.02%</b>，成交 2.41 亿）、华统股份 002840（+5.75%）、唐人神 002567（+5.74%，成交 3.36 亿）、天邦食品 002124（+4.98%）、双汇发展 000895（+4.21%，成交 6.52 亿）、禾丰股份 603609（+2.86%）。</p>
+      <p>⚠️ <b>纪律提示</b>：① 猪价是<b>真实的现货变量</b>（今日 +2.3%），优于纯预期型题材，但股价已先行上涨，且 15.36 元/公斤仍明显低于 2026 年上半年水平，<b>盈利兑现尚需时间</b>；② 农林牧渔 64 只成分上涨占比约 70%，广度中等，<b>属跟随型而非高度型主线</b>，按机动仓对待；③ 鸡肉（+1.90%）与猪肉为同一禽畜链的不同品种，不叠加仓位；④ 雨雪天气同时是今日电力主线的催化来源，<b>天气变量对两条线是同向的，但催化窗口同样都在 3—5 天</b>。</p>
+    </div>
+
+    <div class="mainline-card danger">
+      <div class="mainline-rank">主线 04 · 🔽 降（防御退潮 · 独立成卡）</div>
+      <div class="mainline-title">旅游及酒店 / 消费防御：新浪酒店旅游 -1.06%（涨 11 / 跌 21）由涨转跌，峨眉山A 炸板成交 25.81 亿 —— 典型「个股冒充板块」，仅西安饮食 6 连板一只高标维持</div>
+      <div class="mainline-tag danger">防御退潮</div>
+      <div class="mainline-tag danger">个股冒充板块</div>
+      <div class="mainline-tag danger">红色警示</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-10（D-2）</b>：<span class="dir-up">🔼 升 —— 升格为 D-2 第一主线</span>：新浪酒店旅游 <b>+5.04%、涨 31 / 跌 1（35 家，上涨占比 88.6%）</b>，行业涨停 6 只居全市场之首；ETF 端旅游ETF华夏(562510) +4.41% 领涨全部 ETF；西安饮食 7 天 5 板、峨眉山A 2 连板 —— 当日广度为近两周最干净。<br>
+        <b>12-11（D-1）</b>：<span class="dir-hold">━ 持 —— 地位延续但强度腰斩</span>：同花顺收评列旅游及酒店涨幅居前第二，新浪酒店旅游 +1.99%（35 只）涨幅第三、涨幅仅为 D-2 的 39%；旅游ETF华夏(562510) 回落至 +1.58%；D-1 复盘已把该方向由主攻仓降级为持有仓，并写明「强度确认减弱，只做补涨与低吸」。<br>
+        <b>12-14（今日）</b>：<span class="dir-down">🔽 降 —— 由板块普涨转为板块下跌，个股冒充板块</span>：新浪酒店旅游 <b>-1.06%、涨 11 / 跌 21 / 平 3</b> —— <b>下跌家数首次超过上涨家数</b>，是 D-2（+5.04%）与 D-1（+1.99%）之后的首次转负；板块内仅西安饮食 000721（+9.96%，6 连板）、一鸣食品 605179（+10.00%，3 连板）、祥源文旅 600576（+9.96%）三只个股涨停，其余全线回落：<b>峨眉山A 000888 +4.30% 炸板（成交 25.81 亿）</b>、桂林旅游 000978 -2.14%、张家界 000430 -6.21%、云南旅游 002059 -4.96%、宋城演艺 300144 -3.59%、锦江酒店 600754 -0.47%、珠免集团 600185 -0.59%；小家电同步转弱：北鼎股份 300824 -0.89%、欧圣电气 301187 -2.38%、德尔玛 301332 -0.77%、九阳股份 002242 +1.81%、苏泊尔 002032 +3.42%、<b>家电ETF博时(159730) -2.16%</b>。
+      </div>
+      <p><b>现象 → 催化 → 个股</b>：<b>现象</b>——这是典型的<b>「个股冒充板块」</b>结构：西安饮食一只 6 连板、成交 16.23 亿的高标，就把「旅游及酒店」留在同花顺涨幅居前名单里，而行业整体已经翻绿。判断依据是新浪行业口径的<b>涨跌家数比（涨 11 / 跌 21）</b>与<b>行业指数转负</b>两项同时成立 —— 按本报告沿用的「三口径背离判据」，涨少跌多者不升格为主线。<b>催化</b>——无新增政策或产业催化，反而是催化真空 + 资金撤离：消费防御链在 D-2 / D-1 连续两日的政策预期（扩内需居首、中央经济工作会议「两节保供稳价」）已在前期行情中兑现，而今日资金转向电力（寒潮刚需）与汽车（政策反转）两条更有边际变化的方向。<b>个股</b>——西安饮食 000721（+9.96%，<b>6 连板</b>，成交 16.23 亿，封单 5,607 万）、一鸣食品 605179（+10.00%，3 连板，成交 11.87 亿，<b>封单仅 1,143 万</b>）、祥源文旅 600576（+9.96%，成交 4.41 亿）、峨眉山A 000888（+4.30%，炸板，成交 25.81 亿）、桂林旅游 000978（-2.14%）、张家界 000430（-6.21%）、云南旅游 002059（-4.96%）、宋城演艺 300144（-3.59%）。</p>
+      <p>⚠️ <b>纪律提示</b>：① D-1 给旅游及酒店的持有仓 8%–10% <b>今日应降至 3%–5% 并清掉高标</b> —— 西安饮食已 6 连板，D-1 纪律「不追 4 板以上高标」直接适用；② 一鸣食品 3 连板但封单仅 1,143 万，是<b>典型弱封板</b>，次日高开回落概率大；③ 峨眉山A 炸板且成交高达 25.81 亿（板块内最高），说明<b>资金在高位票上换手而非撤退</b>，属风险信号；④ 小家电（家电ETF -2.16%、北鼎股份 / 欧圣电气转跌）确认 D-1 主线 03 的内部切换方向同样失败 —— <b>消费链在本轮已经完整退潮</b>，消费仓不应再作为底仓持有。</p>
+    </div>
+
+    <div class="mainline-card danger">
+      <div class="mainline-rank">主线 05 · 🔽 降（科技链退潮 · 独立成卡）</div>
+      <div class="mainline-title">半导体 / 软件 / 量子科技：科创50 -1.10% 收 1,333.12 连续第三日退潮，新浪电子信息涨 99 / 跌 111、电子器件 -0.04% —— 跌幅由个股扩散到板块</div>
+      <div class="mainline-tag danger">连续退潮</div>
+      <div class="mainline-tag danger">机构撤离</div>
+      <div class="mainline-tag danger">维持清零</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-10（D-2）</b>：<span class="dir-up">🔼 升 —— 升格为主线 03（半导体设备与存储）</span>：科创50 +0.44% 收 1,387.14，但<b>冲高回落</b>（自高点 1,475.04 回落 5.96%）；资金第一去处仍在半导体（东财申万口径 +94.92 亿），同花顺概念口径 TOP3 为芯片 / 存储 / 中报预增 —— 资金并非离场而是在链内换位（设备与存储走强、算力应用走弱）。<br>
+        <b>12-11（D-1）</b>：<span class="dir-down">🔽 降 —— 一日退潮</span>：科创50 -2.82% 收 1,347.97，电子器件 -2.67%（152 只，全市场跌幅第一）、电子信息 -1.80%（247 只）；ETF 端中韩半导体ETF(513310) -4.23% 领跌全部 ETF；<b>拓维信息 002261 跌停且成交 72.72 亿、四川长虹 600839 跌停且成交 52.55 亿</b> —— 属机构级撤离；D-1 复盘当日即执行「半导体半程仓清零」。<br>
+        <b>12-14（今日）</b>：<span class="dir-down">🔽 降 —— 连续第三日退潮，且退潮已从个股扩散到板块</span>：同花顺收评明确列「<b>光刻机、半导体、量子科技、电子身份证、软件开发</b>板块跌幅居前」；科创50 <b>-1.10% 收 1,333.12</b>，自盘中高点 1,355.63 回落 1.66%；新浪电子信息 <b>+0.03%（涨 99 / 跌 111 / 平 37）</b>、电子器件 <b>-0.04%（涨 82 / 跌 56）</b> —— <b>量级上已是「跌多于涨」</b>；概念端国产软件 -1.39%、信息安全 -0.94%、电商概念 -0.60%、卫星导航 -0.38%、科创50 概念 -0.25%；ETF 端半导体全线领跌（半导体设备ETF国泰(589516) -1.91%、成交 21.40 亿为非货币型之最、半导体设备ETF易方达(561558) -1.88% 成交 11.98 亿、科创综指ETF兴银(589580) -2.61%、半导体ETF博时(159582) -1.89%）。
+      </div>
+      <p><b>现象 → 催化 → 个股</b>：<b>现象</b>——退潮形态从「龙头股杀跌」升级为「板块性下跌」：D-1 是电子器件 -2.67% 的个股杀跌，今日电子器件仅 -0.04%、看似收敛，但<b>涨跌家数已是涨 82 / 跌 56</b>，且同花顺收评跌幅居前名单扩到 5 个科技方向 —— 即杀跌主体从少数高位股扩散到更多中位股。个股端：四川长虹 600839 <b>-8.76%（成交 50.53 亿）</b>、格尔软件 603232 <b>-9.98% 跌停</b>、兴图新科 688081 -8.03%、吉大正元 003029 -6.33%（成交 10.91 亿）、大唐电信 600198 -5.40%（成交 9.92 亿）、恒宝股份 002104 -4.96%（成交 12.57 亿）、寒武纪 688256 -2.77%（成交 72.79 亿，<b>股价时隔 12 个交易日重回千元下方，A 股千元股再度仅剩贵州茅台</b>）、拓维信息 002261 -3.51%（成交 68.08 亿）、中芯国际 688981 +1.18%（成交 42.95 亿）、光模块龙头中际旭创 300308 +0.45%（成交 124.19 亿）、新易盛 300502 +2.13%（成交 101.68 亿）。<b>催化</b>——负面为主：① <b>D-1 的量能证伪条件连续第 2 日未解除</b>（中际旭创 124.19 亿、新易盛 101.68 亿，均未缩量至 100 亿以下）；② 主线让位给电力（寒潮刚需）与汽车（政策反转），TMT 主力净流出 86.56 亿居首；③ 寒武纪跌破千元整数关，压制科创板权重情绪；④ 正面因素仍在但未在价格兑现：盘古高端板级先进封装项目落地南京江北（计划总投资 20 亿元）、OpenAI 发布 GPT-6.3 Astra、机构看好本土算力链（创业板算力ETF华夏 158041 近 10 日净申购 3.67 亿）—— <b>属「利好在、股价不在」</b>。</p>
+      <p>⚠️ <b>纪律提示</b>：① D-1 纪律「光模块龙头缩量至 100 亿以下」条件<b>连续 2 日未解除</b> → 科技链在条件解除前只做半程仓位；② 今日科技链已无持仓价值，<b>维持清零、不抄底</b> —— 寒武纪跌破千元、格尔软件跌停，都是「机构在高位票上直接出货」的延续；③ 等「科创50 缩量止跌（单日成交降至 700 亿附近，今日 998.17 亿）+ 主力资金重回 TMT 净流入 + 跌停家数回到 3 只以内」三项同时满足才谈回补；④ 跌停池中的格尔软件（软件开发）正是今日跌幅居前名单中的「软件开发」方向，<b>软件与硬件同步退潮</b>，无内部轮动空间。</p>
+    </div>
+  </div>
+  <div class="section-title warn">🚩 五、涨停天梯榜</div>
+  <div class="ladder">
+    <div class="ladder-row">
+      <div class="ladder-tag lv-1">6 连板</div>
+      <div class="ladder-body"><b>西安饮食 000721</b>（酒店餐饮，+9.96%，<b>8 天 6 板</b>，成交 16.23 亿，封单 5,607 万）｜ 今日全市场唯一 6 板<br>
+      它是 D-2 第一主线（旅游及酒店）一路走到今天的最高标，也是今日「<b>个股冒充板块</b>」的最典型样本 —— 行业整体已 -1.06%，仅靠它维持同花顺涨幅居前。⚠️ D-1 纪律「不追 4 板以上高标」直接适用；同花顺收评天梯列「6 连板 西安饮食」，与东财 lbc 一致。</div>
+    </div>
+    <div class="ladder-row">
+      <div class="ladder-tag lv-2">4 连板</div>
+      <div class="ladder-body"><b>华新精科 603370</b>（电机Ⅱ，+9.99%，成交 1.70 亿，封单 8,757 万）｜ 今日第二高标<br>
+      属机器人 / 电机链（特斯拉 Optimus 商业化预期），与主线 02 的汽车零部件同属人形机器人产业链。<b>成交仅 1.70 亿，为 4 板中金额最小的一只</b> —— 高度在、承接在减弱；盘古先进封装项目落地南京江北（总投资 20 亿元）亦为该链提供叙事支撑。</div>
+    </div>
+    <div class="ladder-row">
+      <div class="ladder-tag lv-3">3 连板</div>
+      <div class="ladder-body"><b>浙大网新 600797</b>（IT服务Ⅱ，+9.96%，<b>封单 8.96 亿</b>，成交 1.58 亿）｜ <b>望变电气 603191</b>（电网设备，+10.00%，成交 5.39 亿）｜ <b>一鸣食品 605179</b>（饮料乳品，+10.00%，成交 11.87 亿，<b>封单仅 1,143 万</b>）<br>
+      3 板高度由 IT 服务 / 电网设备 / 乳业三条支线分占，<b>其中电网设备对应今日主线 01，乳业对应退潮中的消费防御链</b>。<b>一鸣食品封单仅 1,143 万是全市场最弱封板之一</b>，次日高开回落概率大。⚠️ 同花顺收评天梯仅列浙大网新、望变电气两只 3 板，东财 lbc 另含一鸣食品 —— 口径差 1 只，本报告以 lbc 为梯队口径。</div>
+    </div>
+    <div class="ladder-row">
+      <div class="ladder-tag lv-4">2 连板 10 只</div>
+      <div class="ladder-body"><b>航锦科技 000818</b>（化学原料，封单 1.30 亿）｜ <b>九安医疗 002432</b>（医疗器械，封单 4.01 亿）｜ <b>杭钢股份 600126</b>（普钢，封单 2.45 亿）｜ <b>大连热电 600719</b>（电力，封单 7,482 万）｜ <b>云鼎科技 000409</b>（IT服务Ⅱ，<b>成交 9.84 亿而封单仅 3,656 万</b>）｜ <b>华电辽能 600396</b>（电力，封单 3.14 亿）｜ <b>杭州热电 605011</b>（电力，封单 4,692 万）｜ <b>康力源 301287</b>（文娱用品，20cm 涨停，封单 1,294 万）｜ <b>劲旅环境 001230</b>（环境治理，封单 3.25 亿）｜ <b>顺控发展 003039</b>（环境治理，封单 3,036 万）<br>
+      10 只 2 板中<b>电力占 3 只</b>、环境治理 2 只、IT 服务 2 只 —— <b>电力链是连板梯队中唯一成建制的方向</b>；但云鼎科技与康力源均属「成交大、封单小」的弱封板结构，属次日风险点。</div>
+    </div>
+    <div class="ladder-row">
+      <div class="ladder-tag lv-1">首板 35 只</div>
+      <div class="ladder-body">东财涨停池 tc=50，其中首板 35 只。按行业归类：<b>电力 5 只</b>（闽东电力 000993 成交 10.91 亿、华电能源 600726 成交 8.23 亿、豫能控股 001896、金开新能 600821、华光环能 600475）｜ <b>汽车零部件 4 只</b>（精锻科技 300258 +20.00% 成交 6.81 亿、明新旭腾 605068、天博智能 603448、腾龙股份 603158）｜ <b>通用设备 3 只</b>（五洲新春 603667 成交 28.91 亿、国茂股份 603915 成交 6.75 亿、华东数控 002248）｜ <b>乘用车 2 只</b>（长城汽车 601633 成交 7.29 亿、海马汽车 000572）｜ <b>电网设备 2 只</b>（顺钠股份 000533 成交 8.34 亿、新特电气 301120 +19.98% 成交 5.26 亿）｜ <b>房地产 2 只</b>（首开股份 600376、卧龙新能 600173）｜ 其余 17 只分散在 17 个行业各 1 只（东方海洋 002086 成交 41.56 亿为全市场成交额最大首板股、嘉立创 001232 成交 8.45 亿、兰石重装 603169、祥源文旅 600576 成交 4.41 亿、传化智联 002010、二六三 002467 成交 17.27 亿、海马汽车、海信家电等）。<br>
+      <b>电力 + 汽车合计占首板 11 只</b>，与今日两条主线完全对应。</div>
+    </div>
+    <div class="ladder-row">
+      <div class="ladder-tag lv-dt">跌停 / 炸板</div>
+      <div class="ladder-body"><b>跌停 6 只（东方财富跌停池口径）</b>：金科股份 000656（-10.34%，成交 10.19 亿）、银宝山新 002786（-10.01%，成交 5.03 亿）、天普股份 605255（-10.01%，成交 0.19 亿）、捷荣技术 002855（-9.99%，成交 3.04 亿）、格尔软件 603232（-9.98%，成交 5.36 亿）、华升股份 600156（-10.00%，成交 0.45 亿）<br>
+      其中<b>格尔软件（软件开发）与银宝山新（专用设备、人形机器人）</b>两只分别对应今日跌幅居前的「软件开发」与机器人链，属高位题材股的持续出货。<br>
+      <b>炸板 42 只</b>，封板率 50 / (50 + 42) = <b>54.3%</b>（D-1 为 79.2%、D-2 为 65.2%）—— <b>连续两日下滑且首次跌破 60%</b>，按 D-1 纪律触发「整体降仓一档」。炸板股中成交额居前者为神州数码 000034（+4.83%，成交 43.95 亿）、华东重机 002685（+5.54%，成交 42.95 亿）、峨眉山A 000888（+4.30%，成交 25.81 亿）、浙江荣泰 603119（+9.99%，成交 21.27 亿）、东方明珠 600637（+2.56%，成交 13.74 亿）、沃格光电 603773（+6.57%，成交 13.10 亿）、德赛西威 002920（+8.25%，成交 13.24 亿）、四方股份 601126（+6.51%，成交 14.41 亿）、舜宇精工 920906（+17.71%）、丰立智能 301368（+13.66%）、西昌电力 600505（+7.50%）—— <b>炸板高度集中在汽车零部件与电力两条今日主线内部</b>，说明主线内部分化极强。</div>
+    </div>
+  </div>
+  <div class="section-title info">📊 六、ETF 涨跌榜</div>
+  <div class="etf-table">
+    <div class="etf-row header">
+      <div>排名</div><div>ETF 名称</div><div>代码</div><div>涨跌幅</div><div>解读</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank up">1</div><div class="etf-name">中证2000增强ETF海富通</div><div class="etf-code">159553</div><div class="etf-val up">+9.24%</div>
+      <div class="etf-comment"><b>今日领涨全部 ETF，溢价率 7.77%</b> —— 溢价率处于高位，说明小微盘情绪极度亢奋，与北证50 +1.22% 同向；但<b>溢价过高本身就是回落的风险信号</b>，不作为配置工具追</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank up">2</div><div class="etf-name">港股通汽车ETF鹏华</div><div class="etf-code">159186</div><div class="etf-val up">+6.11%</div>
+      <div class="etf-comment"><b>汽车主线的确认工具</b>：港股收盘长城汽车 +14.75%、比亚迪股份 +5.97%、蔚来-SW +5.40%、理想汽车 +4.44%、零跑汽车 +4.30%、小米集团 +4.90%</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank up">3</div><div class="etf-name">港股通汽车ETF汇添富</div><div class="etf-code">159210</div><div class="etf-val up">+5.30%</div>
+      <div class="etf-comment">同上 —— <b>5 只港股通汽车 ETF 集体占据涨幅榜前五</b>，是今日 ETF 端最整齐的结构性信号</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank up">4</div><div class="etf-name">港股汽车ETF国泰</div><div class="etf-code">520720</div><div class="etf-val up">+5.15%</div>
+      <div class="etf-comment">同上；港股汽车链今日整体估值弹性显著强于 A 股乘用车本体</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank up">5</div><div class="etf-name">港股通汽车ETF富国</div><div class="etf-code">159239</div><div class="etf-val up">+5.13%</div>
+      <div class="etf-comment">D-1 该方向仅 +2.47%，今日整体抬升约 2.7 个百分点 —— 汽车链的强度确认在 ETF 端同步走强</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">6</div><div class="etf-name">能源化工ETF建信</div><div class="etf-code">159981</div><div class="etf-val down">-3.77%</div>
+      <div class="etf-comment"><b>今日领跌全部 ETF</b>；中东局势缓和、ICE 布油 12-11 跌破 85 美元/桶（单日 -6.29%），商品期货收盘全线杀跌：甲醇 -6.01%、瓶片 -5.71%、PX -5.26%、PTA -5.10%</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">7</div><div class="etf-name">标普油气ETF嘉实</div><div class="etf-code">159518</div><div class="etf-val down">-3.12%</div>
+      <div class="etf-comment">油价回落的直接受害者；成交 3.78 亿 —— 石油链清零的 ETF 端确认</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">8</div><div class="etf-name">标普油气ETF富国</div><div class="etf-code">513350</div><div class="etf-val down">-2.79%</div>
+      <div class="etf-comment">同上，两只标普油气 ETF 跌幅接近，形态一致非个股因素</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">9</div><div class="etf-name">科创综指ETF兴银</div><div class="etf-code">589580</div><div class="etf-val down">-2.61%</div>
+      <div class="etf-comment">科技链退潮在 ETF 端的确认；与科创50 -1.10% 同向但跌幅更大（宽基含更多中小科技股）</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">10</div><div class="etf-name">家电ETF博时</div><div class="etf-code">159730</div><div class="etf-val down">-2.16%</div>
+      <div class="etf-comment">D-1 为 <b>+4.61%</b>（当日涨幅榜第一）、D-2 为 +3.02% 领涨 —— <b>消费主线三日的完整退潮曲线：+3.02% → +4.61% → -2.16%</b></div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">11</div><div class="etf-name">半导体设备ETF招商</div><div class="etf-code">561980</div><div class="etf-val down">-2.10%</div>
+      <div class="etf-comment">成交 2.50 亿；半导体链 ETF 端同步确认退潮，且跌幅（-2.10%）大于科创50 指数（-1.10%）</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">12</div><div class="etf-name">半导体设备ETF国泰</div><div class="etf-code">589516</div><div class="etf-val down">-1.91%</div>
+      <div class="etf-comment"><b>成交 21.40 亿为非货币型 ETF 之最</b> —— 成交最热的仍是最惨的方向，换手式出货特征连续第 2 日（同类还有中韩半导体ETF(513310) 成交 126.76 亿、科创半导体ETF(588170) 92.97 亿、科创50ETF(588000) 77.33 亿）</div>
+    </div>
+  </div>
+  <div class="section-title">📰 七、重要新闻与板块催化</div>
+  <div class="fin-table">
+    <div class="fin-row header">
+      <div>事件</div><div>关键数据</div><div>对 A 股的影响</div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">🇨🇳 中央气象台四预警齐发（12-14 6 时）</div>
+      <div class="fin-val up">暴雪+冰冻+低温+大风</div>
+      <div class="fin-comment">暴雪蓝色预警、冰冻黄色预警、低温蓝色预警、大风蓝色预警同时发布；13—15 日中东部大范围雨雪冰冻，雪线南压至湖南中部至贵州东部，河南、湖北、陕西气温接近或跌破历史极值 → <b>用电与供热需求短期刚性抬升，是电力 / 电网设备涨停潮最直接的触发器</b>（证券时报·数据宝 14:36）</div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">🇨🇳 中央经济工作会议「六张网」+ 国常会部署</div>
+      <div class="fin-val up">金融支持</div>
+      <div class="fin-comment">中央经济工作会议提出引导金融机构加大对「<b>六张网</b>」建设支持力度；12-11 国常会对贯彻落实中央经济工作会议决策部署作出安排，要求「靠前发力保持明年经济平稳运行」 → <b>电网 / 绿电的制度性底，与短期寒潮催化形成长短共振</b>，也是电力主线从「试仓」升格的制度依据</div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">🇨🇳 商务部就约谈通用汽车等美国车企答记者问（12-12 晚）</div>
+      <div class="fin-val up">制度性利好</div>
+      <div class="fin-comment">「长期以来，中国政府欢迎美国车企来华投资兴业，并致力于提供稳定、公平和可预期的营商环境」；同日奇瑞汽车与蔚来控股、江淮汽车等签署合资协议，拟新设纯电动乘用车研发合营企业 → <b>汽车整车从 D-2 的「逆政策交易」直接反转为今日的政策受益主线</b>（券商中国 13:11）</div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">🇨🇳 长城汽车收到海外税收政策补贴 41.74 亿元</div>
+      <div class="fin-val up">占归母净利 42.31%</div>
+      <div class="fin-comment">占公司最近一期经审计归属于股东净利润的 <b>42.31%</b>，计入 2026 年当期损益 → <b>今日最硬的公司级催化</b>，直接对应长城汽车 +9.98% 涨停（成交 7.29 亿）；同期比亚迪 +5.17%、成交 59.29 亿亦居主力净买入首位</div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">🇨🇳 财政部 5.23 亿元助畜牧业越冬 + 猪价跳涨</div>
+      <div class="fin-val up">猪肉 15.36 元/kg</div>
+      <div class="fin-comment">财政部会同农业农村部下达中央财政农业生产防灾救灾资金 <b>5.23 亿元</b>，支持内蒙古、西藏、青海等 8 个牧区省开展越冬饲草料储备；农业农村部 12-14 监测全国农产品批发市场猪肉均价 <b>15.36 元/公斤、较上周五上升 2.3%</b>，「农产品批发价格 200 指数」116.01、上升 1.20 点 → <b>价格与政策双验证，是今日唯一有现货价格支撑的主线</b></div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">🌍 中东局势缓和 → 油价断崖</div>
+      <div class="fin-val down">布油 -6.29%</div>
+      <div class="fin-comment">以色列新内阁上任、对重启伊朗战争较前任谨慎，美国众议院以微弱优势通过要求总统结束对伊战争的决议；ICE 布油 12-11 跌破 <b>85 美元/桶、单日 -6.29%</b>，14 日早盘小幅升至 85 上方；商品期货收盘全线杀跌（甲醇 -6.01%、瓶片 -5.71%、PX -5.26%、丙烯 -5.26%、PTA -5.10%）→ <b>能源化工ETF -3.77% 领跌全部 ETF，石油 / 化工链清零</b></div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">🇨🇳 央行支持汇金发挥「类平准基金」+ 降准降息</div>
+      <div class="fin-val info">稳市机制</div>
+      <div class="fin-comment">12-11 全国金融系统工作会议，何立峰强调「健全用好资本市场稳市机制，促进资本市场平稳运行」；央行明确支持中央汇金公司发挥「类平准基金」功能、坚定维护金融市场稳定运行 → <b>流动性宽松预期是今日指数不跌反涨、成长小微盘（北证50 +1.22%）活跃的制度底</b></div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">📊 寒武纪跌破千元 + 中韩半导体 ETF 成交 126.76 亿居首</div>
+      <div class="fin-val down">千元股仅剩茅台</div>
+      <div class="fin-comment">寒武纪高开低走跌近 3%，收盘价时隔 <b>12 个交易日重回 1000 元下方</b>，A 股千元股再度仅剩贵州茅台一只；ETF 端成交额最高的非货币型仍为中韩半导体ETF(513310) 126.76 亿、科创半导体ETF(588170) 92.97 亿、科创50ETF(588000) 77.33 亿 → <b>成交最热的三个恰是跌得最惨的方向，换手式出货特征连续第 2 日</b></div>
+    </div>
+    <div class="fin-row">
+      <div class="fin-name">📰 人形机器人 / 游戏 / 中医药（横向支线）</div>
+      <div class="fin-val info">未成主线</div>
+      <div class="fin-comment">特斯拉在 TomorrowX 峰会提出 Optimus 最先有望在重工业领域大规模商业应用（浙江荣泰 603119 +9.99%、五洲新春 603667 涨停、华新精科 603370 4 连板、嘉立创 001232 涨停）；OpenAI 发布 GPT-6.3 Astra、The Game Awards 2026 中国游戏多奖（大晟文化 600892 涨停）；国家卫健委《综合医院中西医协同能力提升行动方案（2026—2030年）》要求到 2030 年底各地区综合医院中医临床科室比例达 98%；泡泡玛特美国第五大道旗舰店 12-18 开业、预计年底美国门店达 113 家；蜜雪冰城加码景区布局（全国 358 家 5A 景区中仍有 249 家未布局）→ <b>五条并行支线，但均未成主线，仅做跟随</b></div>
+    </div>
+  </div>
+  <div class="section-title">📌 八、盘面核心结论</div>
+
+  <div class="conclusion ok">
+    <div class="conclusion-title">✅ 结论 1：电力从「试仓」升格为确认主线，汽车整车接棒 —— 但主线质量上升的同时，量能却缩了 2,258 亿</div>
+    <div class="conclusion-item"><span class="num">1</span><p><b>主线层面：</b>电力 / 电网设备四口径全通过（行业 +2.26%、涨 51 / 跌 8、涨停 11 只、储能净流入 34.72 亿居首），从 D-1 的「第一天试仓」升格为主线；汽车整车 <b>🔀 切</b> 为新主线第一天。两条主线今日合计贡献涨停 17 只，占首板 35 只中的 11 只。</p></div>
+    <div class="conclusion-item"><span class="num">2</span><p><b>消费防御链反向验证：</b>旅游及酒店 -1.06%（涨 11 / 跌 21）、小家电龙头转跌（北鼎股份 -0.89%、欧圣电气 -2.38%）、家电ETF -2.16% —— 主线腾挪是<b>真切换</b>，不是普涨；银行红利四只权重同步收绿（工商银行 -1.68%、建设银行 -2.20%、中国银行 -2.41%）。</p></div>
+    <div class="conclusion-item"><span class="num">3</span><p><b>资金层面：</b>同花顺 TOP3 合计净流入 99.20 亿已超过全市场净流出总额 89.10 亿，说明资金是<b>从科技链等撤离、向电力与新能源车集中</b>（两套口径不可直接相加，仅作趋势比较）；个股端比亚迪净买入 8.72 亿居全市场首位、五洲新春与东方海洋亦居净流入前列，而华胜天成净卖出 8.90 亿居首。</p></div>
+    <div class="conclusion-item"><span class="num">4</span><p><b>底线提醒：</b>全市场成交缩量至 14,990 亿（-13.1%），ETF 两市成交仅放量 64.65 亿、股票型 1,428.93 亿 —— <b>主线质量上升与量能下降同时发生，是典型存量博弈格局</b>；政策底（稳市机制 + 降准降息 + 汇金类平准基金）托住了指数，但托不住增量资金。</p></div>
+  </div>
+
+  <div class="conclusion warn">
+    <div class="conclusion-title">🟡 结论 2：接力质量塌陷 —— 封板率 54.3% 连续两日下滑并首次跌破 60% 纪律线，「高标封单薄、炸板集中在主线内」是今日最硬的减仓信号</div>
+    <div class="conclusion-item"><span class="num">1</span><p><b>接力层面：</b>涨停 50 / 炸板 42 / 跌停 6，封板率 <b>54.3%</b>（79.2% → 65.2% → 54.3%），D-1 纪律「跌破 60% 则整体降仓一档」<b>首次触发</b>；连续两日不回升则按纪律降至半仓。</p></div>
+    <div class="conclusion-item"><span class="num">2</span><p><b>梯队质量层面：</b>6 板仅 1 只、4 板仅 1 只、3 板 3 只、2 板 10 只、首板 35 只 —— 高度与厚度同时走弱；<b>一鸣食品（3 板）封单仅 1,143 万、云鼎科技（2 板）成交 9.84 亿而封单 3,656 万、康力源（2 板 20cm）封单 1,294 万</b>，弱封板集中在高位与新主线。</p></div>
+    <div class="conclusion-item"><span class="num">3</span><p><b>炸板结构层面：</b>42 只炸板中成交额居前的是神州数码（43.95 亿）、华东重机（42.95 亿）、峨眉山A（25.81 亿）、浙江荣泰（21.27 亿）、四方股份（14.41 亿）、德赛西威（13.24 亿）、东方明珠（13.74 亿）、舜宇精工、丰立智能、西昌电力 —— <b>今日两条主线内部都在剧烈分化</b>，「主线成立」与「主线内炸板」并存。</p></div>
+    <div class="conclusion-item"><span class="num">4</span><p><b>科技链层面：</b>科创50 -1.10% 连续第三日退潮，四川长虹 -8.76%（成交 50.53 亿）、格尔软件跌停、寒武纪跌破千元（成交 72.79 亿）；D-1 的「光模块缩量至 100 亿以下」条件连续 2 日未解除（中际旭创 124.19 亿、新易盛 101.68 亿）。</p></div>
+    <div class="conclusion-item"><span class="num">5</span><p><b>风险锚：</b>D-1 列出的五条关键时点已兑现三条（航展闭幕、IEA 油价、「六张网」），<b>两条尚未兑现</b>（12 月中下旬美联储会议、12-15 欧盟 FSD 表决）—— 外围与政策变量仍在窗口内，波动率不会收敛；且今日寒潮催化的窗口只剩 1—2 天。</p></div>
+  </div>
+
+  <div class="conclusion info">
+    <div class="conclusion-title">🔵 结论 3：中期三条支撑线仍在（稳市机制 + 货币宽松 + 极端天气驱动的电力需求），但支撑对象已从「科技自主化」彻底转向「低久期公用事业 + 内需乘用车」</div>
+    <div class="conclusion-item"><span class="num">1</span><p><b>政策底：</b>12-11 国常会「靠前发力保持明年经济平稳运行」+ 全国金融系统工作会议「健全用好资本市场稳市机制」+ 央行支持汇金发挥类平准基金功能 → <b>指数下行有底</b>，这解释了今日「五指数四涨、成交缩量而个股普涨（67.1%）」的组合。</p></div>
+    <div class="conclusion-item"><span class="num">2</span><p><b>产业底（分化中）：</b>中金「2027 年特高压高景气延续、配用电等承压细分环节边际改善、全球电力大周期开启、景气度可持续至 2030 年」；中金「2027 年煤价或在相对偏高的位置运行，动力煤价格中枢与 2026 年基本平稳」；电力设备新能源 2026 年度投资策略点名四方股份、中恒电气等 → <b>电力 / 电网是今日唯一同时具备短期催化与中期产业展望的方向</b>。</p></div>
+    <div class="conclusion-item"><span class="num">3</span><p><b>价格底：</b>猪价现货连续跳涨（12-14 猪肉均价 15.36 元/公斤、较上周五 +2.3%）+ 财政 5.23 亿元越冬资金 + 中泰 / 永安期货研报 → <b>猪肉是今日唯一有现货价格验证的主线</b>，优于纯预期型题材；但盈利兑现仍需时间。</p></div>
+    <div class="conclusion-item"><span class="num">4</span><p><b>外部底（方向偏空）：</b>中东缓和令 ICE 布油 12-11 单日 -6.29% 跌破 85 美元，商品期货全线杀跌；光大期货「鹰派声浪中，黄金再现回调，短期震荡偏弱思路对待」；美联储 2027 年底前再加息 50bp 的指引未出尽 → <b>商品链与贵金属继续承压，电力是「替代商品」而非商品本身</b>。</p></div>
+    <div class="conclusion-item"><span class="num">5</span><p><b>外围风险偏好：</b>摩根士丹利策略师迈克尔·威尔逊「随着投资者开始定价美联储政策转向偏鸽、企业盈利保持韧性，美股有望在未来数月回暖」，九家大型投行平均预测标普 500 到 2027 年底升至略高于 8,500 点（+20%）→ <b>外围风险偏好改善</b>；但北向资金自 2024-08 改季度披露、当日无数据（数据缺口），南向净买入 40 亿港元仅是港股变量，不能作为 A 股加仓依据。</p></div>
+    <div class="conclusion-item"><span class="num">6</span><p><b>落到仓位：</b>支撑线全部指向<b>结构性机会</b>，而今日的量能（缩量 2,258 亿）与封板率（54.3%）都不支持提高总仓位 → <b>总仓位按 D-1 纪律降一档执行，结构上从「科技 + 消费」换成「电力 + 汽车」</b>。</p></div>
+  </div>
+  <div class="section-title warn">⚖️ 九、机构观点与分歧</div>
+  <div class="conflict-grid">
+    <div class="conflict-card">
+      <div class="conflict-title">🟡 分歧一：今天是「增量资金进场的新主线启动」还是「存量资金的再一次腾挪」</div>
+      <div class="view-a"><b>增量面</b>：电力四口径全通过（行业 +2.26%、涨 51 / 跌 8、涨停 11 只、储能 +34.72 亿居首，新浪口径储能 +41.42 亿同列第一）；汽车整车三口径通过（同花顺涨幅居前第一、新浪 +1.68% 涨 76 / 跌 16、涨停 6 只），港股汽车链集体大涨 + 5 只港股汽车 ETF 霸榜涨幅前五，比亚迪主力净买入 8.72 亿居全市场首位；政策端商务部表态、长城汽车 41.74 亿补贴、央行降准降息 + 汇金类平准基金三重加持。</div>
+      <div class="view-b"><b>存量面</b>：<span class="danger-text">今日主力资金全天仍净流出 89.10 亿</span>（TMT -86.56 亿、芯片概念、融资融券分列净流出）；全市场成交缩量 2,258 亿（-13.1%）至 14,990 亿，ETF 两市成交 5,323.54 亿、仅放量 64.65 亿、股票型 1,428.93 亿；若为增量入场，旧主线（消费）不应在同一日从 +1.99% 直接翻绿至 -1.06%、小家电龙头同步转跌。</div>
+      <div class="verdict"><b>本文倾向：</b><b>存量腾挪中的「结构性确认」</b>—— 电力可持有并小幅加仓，汽车按第一天试仓对待。依据：① TOP3 合计净流入 99.20 亿已超过全市场净流出 89.10 亿，说明钱在<b>换方向</b>而非撤离，但成交额缩量说明没有新钱进场；② 电力有连续两日的数据（D-1 试仓 + 今日涨停潮）叠加短期寒潮催化与「六张网」制度底，可持有；③ 汽车只有一天历史，且增量主要落在港股 ETF 而非 A 股本体，只做试仓 ≤ 6%；④ <b>结构可以更激进，总仓位必须更保守</b> —— 封板率跌破 60% 已触发降仓一档。</div>
+    </div>
+    <div class="conflict-card">
+      <div class="conflict-title">🟡 分歧二：科技链是「调整」还是「趋势终结」</div>
+      <div class="view-a"><b>产业面</b>：盘古高端板级先进封装产业化建设项目落地南京江北（计划总投资 20 亿元）；OpenAI 正式发布 GPT-6.3 Astra（距上代仅 24 天）；The Game Awards 2026 中国游戏拿下多个奖项；中芯国际 +1.18%（成交 42.95 亿）、光模块龙头中际旭创 +0.45%、新易盛 +2.13%；机构看好本土算力链的国产替代空间（创业板算力ETF华夏 158041 近 10 日净申购 3.67 亿、近 20 日 4.94 亿），「十五五」规划明确智能算力方向。</div>
+      <div class="view-b"><b>价格面</b>：<span class="danger-text">科创50 -1.10% 连续第三日收绿</span>，自高点回落 1.66%；同花顺收评列光刻机 / 半导体 / 量子科技 / 电子身份证 / 软件开发跌幅居前；新浪电子信息涨 99 / 跌 111、电子器件涨 82 / 跌 56 —— <b>跌多于涨</b>；格尔软件 -9.98% 跌停、四川长虹 -8.76%（成交 50.53 亿）、兴图新科 -8.03%、吉大正元 -6.33%、大唐电信 -5.40%、寒武纪 -2.77%（成交 72.79 亿，<b>跌破千元</b>）、拓维信息 -3.51%（成交 68.08 亿）；ETF 端科创综指 -2.61%、半导体设备ETF国泰 -1.91%（成交 21.40 亿为非货币型之最）；TMT 主力净流出 86.56 亿居首。</div>
+      <div class="verdict"><b>本文倾向：</b><b>退潮已确认、逻辑未终结，但今日不是抄底时点</b>。区分两件事：产业逻辑（国产替代、先进封装落地、算网融合）仍然成立；<b>但价格与资金结构连续第三日转弱</b>，且寒武纪跌破千元整数关会持续压制科创板权重情绪。执行纪律：D-1 的「光模块缩量至 100 亿以下」条件连续 2 日未解除 → <b>科技链维持清零，不因「跌了三天」而提前接刀</b>；回补需同时看到「科创50 单日成交降至 700 亿附近（今日 998.17 亿）+ 主力资金重回 TMT 净流入 + 跌停家数回到 3 只以内」三项同时满足。</div>
+    </div>
+    <div class="conflict-card">
+      <div class="conflict-title">🟡 分歧三：电力是「寒潮脉冲」还是「电力大周期的起点」</div>
+      <div class="view-a"><b>中期面</b>：中金公司 —— 展望 2027 年特高压高景气延续，配用电等此前承压的细分环节有望迎来边际改善，看好内外需求共振、全球电力大周期开启、景气度或可持续至 2030 年；中央经济工作会议提出引导金融机构加大对「六张网」建设支持力度；电力设备新能源 2026 年度投资策略点名四方股份、金盘科技、思源电气、中恒电气、许继电气；中金另称 2027 年煤价或在相对偏高的位置运行、动力煤价格中枢与 2026 年基本平稳 → <b>电力 / 电网 / 煤炭构成「需求侧刚需 + 资产侧再融资」的组合</b>。</div>
+      <div class="view-b"><b>短期面</b>：今日最直接的催化是 <b>中央气象台 12-14 6 时同时发布暴雪 / 冰冻 / 低温 / 大风四预警</b>，13—15 日雨雪冰冻与历史极值低温 —— 这是 <b>3—5 天级别的天气变量</b>；电力链今日内部已现分化：西昌电力 600505 +7.50% <b>炸板</b>、安泰集团（煤炭）涨停后炸板今日涨超 7%、大唐发电 +6.83% 而非涨停 —— <b>公用事业低估值低弹性，涨停家数多不等于涨幅空间大</b>；光大期货同时提示鹰派下黄金「震荡偏弱、需防范工业需求走弱放大波动」。</div>
+      <div class="verdict"><b>本文倾向：</b><b>中期成立、短期是脉冲，仓位按「持有 + 小幅加仓」而非「追高」执行</b>。理由：① 中金给出的景气延续时点在 2027—2030 年，<b>与今日 3—5 天的寒潮在时间尺度上不是同一件事</b>，不能把寒潮当成长逻辑；② 但今日涨停潮同时叠加「六张网」政策底与特高压景气预期，<b>说明市场在为一个中期叙事定价</b>，因此电力可持有并小幅加仓；③ 仓位约束在 12% 以内、不用涨停股做锚、不加仓公用事业权重（如仅 +6.83% 的大唐发电一类）；④ 确认条件写死：<b>明日电力链涨停家数维持 8 只以上且储能净流入仍在 +30 亿以上</b>，否则按脉冲处理、只留底仓。</div>
+    </div>
+  </div>
+  <div class="section-title info">🔭 十、后续展望与交易策略</div>
+  <div class="signal-grid">
+    <div class="signal-card">
+      <div class="signal-title">🗓️ 未来 1–2 周关键时点</div>
+      <p>① <b>12-15（周二）欧盟委员会就特斯拉 FSD 能否在欧盟推广进行表决</b> —— 今日港股汽车链集体大涨（长城汽车 +14.75%、比亚迪股份 +5.97%），此表决是汽车主线的第一个短期变量，也是 A 股乘用车链的外部约束。<br>
+      ② <b>12-15（周二）G20 领导人讨论人工智能与技术创新议题</b>（加拿大总理卡尼推动全球 AI 安全护栏）—— 与今日科技链退潮形成对冲观察点。<br>
+      ③ <b>12 月中下旬美联储会议</b> —— 点阵图已给出 2027 年底前再加息 50bp 的指引；光大期货提示鹰派声浪仍在，短端利率路径未出尽前商品链与高估值成长继续承压。<br>
+      ④ <b>中央经济工作会议政策细则 + 国常会「六张网」落地窗口（12 月下旬）</b> —— 是验证今日「电力 / 电网」与「汽车」两条主线的核心制度性时点。<br>
+      ⑤ <b>13—15 日雨雪冰冻过程与历史极值低温</b> —— 今日电力涨停潮的短期催化窗口只剩 1—2 天；若寒潮提前结束，电力主线将失去最直接的催化。<br>
+      ⑥ <b>12 月下旬猪价腌腊需求与冬至消费高峰</b> —— 验证猪肉主线现货持续性的窗口，同时农业农村部每日「农产品批发价格 200 指数」是跟踪指标。</p>
+    </div>
+    <div class="signal-card warn">
+      <div class="signal-title">🌡️ 情绪温度：广度强、高度弱、量能缩 —— 封板率首次击穿纪律线</div>
+      <p>涨 3,743 / 跌 1,672 / 平 166（上涨占比 <b>67.1%</b>，D-1 为 52.4%、D-2 为 83.7%）、涨停 50 / 跌停 6 / 炸板 42、封板率 <b>54.3%</b>（D-1 79.2% → 今日 54.3%，连续两日下滑且首次跌破 60% 纪律线）、6 板 1 只 / 4 板 1 只 / 3 板 3 只 / 2 板 10 只 / 首板 35 只、新浪 49 行业中 42 涨 7 跌。<br>
+      判读：这是「<b>广度强 + 高度弱 + 量能缩</b>」的组合 —— 赚钱效应回到 D-2 水平（67.1%），但接力高度与封板率同步塌陷，成交缩量 2,258 亿。操作上应<b>放弃追高连板、回到低位跟随与 ETF 配置</b>，并按纪律把总仓位降一档。<br>
+      风险锚：① 封板率 54.3% 触发降仓一档，若明日仍低于 60% 则按纪律降至半仓；② 科技链连续第三日退潮且寒武纪跌破千元；③ 消费防御链由涨转跌（酒店旅游 -1.06%）—— 「资金从科技与消费同时撤出、只进电力与汽车」，一旦寒潮退潮或汽车政策反复，两条新主线可能同时失去催化；④ 炸板 42 只中有多只集中在今日两条主线内部（浙江荣泰、舜宇精工、丰立智能、德赛西威、四方股份、西昌电力），主线内部分化已相当剧烈。</p>
+    </div>
+    <div class="signal-card">
+      <div class="signal-title">💵 资金流向跟踪</div>
+      <p>① <b>新资金去处（三口径交叉验证）</b>：同花顺概念 TOP3 = 储能 <b>+34.72 亿</b>（15 股涨停、686 股上涨）/ 同花顺漂亮100 +32.39 亿 / 绿色电力 <b>+32.09 亿</b>（14 股涨停、347 股上涨）；新浪资金口径 = 储能 <b>+41.42 亿</b> 居全市场第一，同列净流入的还有海上风电、新能源车 → <b>两套独立口径在「储能 / 绿电 / 新能源车」三处同时同向</b>。<br>
+      ② <b>撤离端（关键）</b>：<span class="warn-text">主力资金全天净流出 89.10 亿</span>（较 D-1 的 -281.46 亿大幅收窄），TMT <b>-86.56 亿</b>、芯片概念、融资融券分列净流出前三；个股端<b>华胜天成净卖出 8.90 亿居首</b>，工商银行、寒武纪、华虹宏力净流出居前；净买入端为<b>比亚迪 +8.72 亿居首</b>、五洲新春、天孚通信、东方海洋。<br>
+      ③ <b>ETF 端</b>：两市成交 <b>5,323.54 亿、放量 64.65 亿</b>（股票型 1,428.93 亿 / 债券型 2,911.14 亿 / QDII 541.71 亿 / 货币型 344.58 亿 / 商品型 79.67 亿）；成交额最高的非货币型仍为<b>中韩半导体ETF(513310) 126.76 亿、科创半导体ETF(588170) 92.97 亿、科创50ETF(588000) 77.33 亿</b> —— <b>成交最热的三个恰恰是今日跌得最惨的方向，换手式出货特征连续第 2 日</b>；领涨端为中证2000增强ETF(159553) +9.24%（溢价率 7.77%）与 5 只港股通汽车 ETF。<br>
+      ④ <b>外部资金</b>：南向资金净买入 <b>40 亿港元</b>（D-1 为净买入 80 亿港元，力度减半）；<span class="warn-text">北向资金自 2024-08 起改季度披露，当日无数据（数据缺口）</span>；私募配置 ETF 份额 32.48 亿份、较去年同期 +6.32%，结构上「既伸向港股、科创等进攻性主题，也未缺席红利等防御性品种」。</p>
+    </div>
+  </div>
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <div class="strategy-title">🟢 主攻方向（顺势而为）· 电力 / 电网设备 + 汽车整车（新） + 猪肉（跟随）</div>
+      <ul class="strategy-list">
+        <li><b>电力 / 电网设备 / 绿色电力（主线仓 8%–12%，由 D-1 的试仓 5%–8% 上调，但不超过 12%）</b>：华电辽能 600396（+9.99%，成交 10.20 亿）、闽东电力 000993（+9.97%，成交 10.91 亿）、华电能源 600726（+10.05%，成交 8.23 亿）、豫能控股 001896（+9.98%）、金开新能 600821（+9.98%）、杭州热电 605011（+10.03%，2 连板）、大连热电 600719（+10.06%，2 连板）、华光环能 600475（+10.01%）、大唐发电 601991（+6.83%，成交 29.32 亿）；电网设备：望变电气 603191（+10.00%，3 连板）、顺钠股份 000533（+9.97%，成交 8.34 亿）、新特电气 301120（+19.98%）、双杰电气 300444（+13.67%）、迦南智能 300880（+10.32%）、汉缆股份 002498（+6.45%）、通光线缆 300265（+6.24%）、安靠智电 300617（+6.83%）；<b>纪律</b>：① 涨停股只做观察锚，配置以大唐发电等权重 + ETF 为主；② 确认条件写死 ——「明日电力链涨停 ≥ 8 只 且 储能净流入仍 ≥ +30 亿」，否则只留底仓；③ 电力 / 电网 / 储能同属一条链，不叠加仓位；④ 寒潮窗口只剩 1—2 天，不在明日高开追。</li>
+        <li><b>汽车整车 / 乘用车（试仓仓 4%–6%，新主线第一天）</b>：长城汽车 601633（+9.98%，成交 7.29 亿，海外税收补贴 41.74 亿催化）、海马汽车 000572（+9.93%）、江铃汽车 000550（+6.09%）、比亚迪 002594（+5.17%，成交 59.29 亿，主力净买入 8.72 亿居首）、江淮汽车 600418（+4.76%，成交 23.39 亿）、中通客车 000957（+3.33%）；ETF 端以<b>港股通汽车ETF(159186) +6.11% 为首选配置工具</b>；<b>纪律</b>：① 只买有公司级催化的（长城），不买纯题材的零部件小票（精锻科技 20cm 涨停后浙江荣泰 / 舜宇精工 / 丰立智能 / 德赛西威全部炸板）；② 12-15 欧盟 FSD 表决前不加仓；③ 汽车零部件与整车同链，不叠加；④ 确认条件为「明日仍居涨幅居前 + 比亚迪维持净买入」。</li>
+        <li><b>猪肉 / 养殖（机动仓 3%–4%）</b>：东瑞股份 001201（+10.02%）、华统股份 002840（+5.75%）、唐人神 002567（+5.74%）、天邦食品 002124（+4.98%）、双汇发展 000895（+4.21%）、禾丰股份 603609（+2.86%）；催化为猪价现货 15.36 元/公斤（较上周五 +2.3%）+ 财政 5.23 亿越冬资金；<b>纪律</b>：跟随时点明确、价格已先行，量能不足不做扩仓；鸡肉与猪肉同链不叠加。</li>
+        <li><b>机器人 / 通用设备（机动仓 2%–3%，只做跟随）</b>：五洲新春 603667（+10.00%，成交 28.91 亿）、华新精科 603370（4 连板）、嘉立创 001232（+10.00%，成交 8.45 亿）、丰立智能 301368（+13.66%，<b>炸板</b>）、浙江荣泰 603119（+9.99%，<b>炸板</b>，成交 21.27 亿）、舜宇精工 920906（+17.71%，炸板）；催化为特斯拉 Optimus 商业化预期；<b>纪律</b>：今日多条炸板股属该链，封板质量差，只跟随不追高、不做龙头。</li>
+      </ul>
+    </div>
+    <div class="strategy-card warn">
+      <div class="strategy-title">🟡 防御 / 高低切方向（底仓）· 公用事业权重 + 医药 + 银行红利（减仓）</div>
+      <ul class="strategy-list">
+        <li><b>公用事业权重底仓（底仓 4%–6%，不参与涨停博弈）</b>：大唐发电 601991（+6.83%，成交 29.32 亿）、华光环能 600475（+10.01%）、华银电力 600744（+7.33%）、金开新能 600821（+9.98%）、西昌电力 600505（+7.50%，<b>炸板</b>）；依据是「六张网」政策底 + 电力大周期叙事 + 低久期属性；<b>纪律</b>：公用事业涨幅天花板低，只做底仓不做进攻。</li>
+        <li><b>医药 / 中药（观察仓 2%–3%）</b>：新浪医疗器械 +2.09%（涨 17 / 跌 9）、生物制药 +1.72%（<b>涨 136 / 跌 8，155 家中 136 只上涨，广度极干净</b>）；九安医疗 002432（+10.00%，2 连板，封单 4.01 亿）、恒丰纸业 600356（+5.97%）；催化为卫健委《综合医院中西医协同能力提升行动方案（2026—2030年）》；<b>纪律</b>：中药方向<b>新浪行业口径无独立节点</b>（广度不可得、数据缺口），按准入判据不升格为主线，仅观察。</li>
+        <li><b>银行红利（底仓减仓 3%–5%，由 D-1 的 5%–8% 下调）</b>：工商银行 601398（<b>-1.68%</b>，成交 37.23 亿）、建设银行 601939（<b>-2.20%</b>）、中国银行 601988（<b>-2.41%</b>）、浦发银行 600000（-1.93%）；<b>纪律</b>：今日金融行业仅 +0.05%、四只权重全部收绿 —— D-1 的「唯一逆势权重方向」已失效，红利底仓<b>不再作为避险而作为对冲</b>，不因下跌而补仓，等企稳。</li>
+        <li><b>纪律</b>：本轮「消费防御 → 电力 + 汽车」的切换意味着<b>防御底仓在结构上被公用事业替代</b>；但银行 / 红利与电力同属低久期资产，二者叠加须合计 ≤ 10%。</li>
+      </ul>
+    </div>
+    <div class="strategy-card danger">
+      <div class="strategy-title">🔴 风险规避方向 · 明确清零</div>
+      <ul class="strategy-list">
+        <li><b>半导体 / 光刻机 / 量子科技 / 软件（维持清零）</b>：四川长虹 600839（-8.76%，成交 50.53 亿）、格尔软件 603232（-9.98% 跌停）、兴图新科 688081（-8.03%）、吉大正元 003029（-6.33%，成交 10.91 亿）、大唐电信 600198（-5.40%）、恒宝股份 002104（-4.96%）、寒武纪 688256（-2.77%，成交 72.79 亿，跌破千元）、拓维信息 002261（-3.51%，成交 68.08 亿）；ETF：科创综指 589580、半导体设备 589516 / 561980 / 561558、半导体 159582，概念端国产软件 -1.39%、信息安全 -0.94%；<b>回补需三项同时满足</b>（科创50 缩量至 700 亿附近 + 主力重回 TMT 净流入 + 跌停回到 3 只以内）。</li>
+        <li><b>贵金属 / 黄金股（维持清零）</b>：光大期货「鹰派声浪中，黄金再现回调，短期震荡偏弱思路对待，波段操作」；能源化工 / 油气链同步承压（能源化工ETF -3.77%、标普油气ETF -3.12% / -2.79%）；<b>纪律</b>：不因「跌多了」而抄底。</li>
+        <li><b>石油 / 油品化工（清零）</b>：中国石油 601857（-1.33%）、中国石化 600028（+2.32%）；ICE 布油 12-11 单日 -6.29% 跌破 85 美元，商品期货收盘全线杀跌（甲醇 -6.01%、瓶片 -5.71%、PX -5.26%、丙烯 -5.26%、PTA -5.10%）；<b>中期布油 80—100 美元的区间判断只作观察，不在当前做多商品</b>。</li>
+        <li><b>消费 / 旅游 / 小家电（清仓）</b>：峨眉山A 000888（+4.30%，炸板，成交 25.81 亿）、桂林旅游 000978（-2.14%）、张家界 000430（-6.21%）、云南旅游 002059（-4.96%）、宋城演艺 300144（-3.59%）、北鼎股份 300824（-0.89%）、欧圣电气 301187（-2.38%）、德尔玛 301332（-0.77%）；ETF 家电ETF(159730) -2.16%；<b>西安饮食 6 连板与一鸣食品 3 连板只观察不持有</b>。</li>
+        <li><b>其他</b>：ST 板块（*ST航图 -14.29%、*ST赛为 -13.12%、*ST动力 -12.12%、*ST田野 -11.32%）｜ 次新股（新浪行业口径 -1.00%、155 只成分估值体系不稳定，仅 bj920222 益坤电气 +17.78% 与舜宇精工 +17.71% 两只北交所高弹性股为亮点，<b>不做仓位</b>）｜ 影视传媒（东方明珠 600637 炸板 +2.56%、横店影视炸板 +2.96%，游戏方向大晟文化 / 浙数文化涨停但均为炸板股，未成主线）。</li>
+      </ul>
+    </div>
+    <div class="strategy-card info">
+      <div class="strategy-title">🧭 核心交易策略与总仓位</div>
+      <ul class="strategy-list">
+        <li><b>总仓位 30%–40%</b>（较 D-1 的 40%–50% <b>下调 10 个百分点</b>）：主攻 14%–20% · 底仓 4%–6% · 机动 5%–9% · 现金 <b>60%–70%</b>。下调理由不是看空主线，而是<b>封板率 54.3% 触发 D-1 的降仓一档纪律</b>，且全市场成交缩量 2,258 亿（-13.1%）。</li>
+        <li><b>纪律一 · 先执行降仓一档</b>：封板率跌破 60% → 整体降仓一档（今日已触发）；若明日封板率仍 &lt; 60%（连续两日），按 D-1 纪律<b>降至半仓（≤ 25%）</b>。</li>
+        <li><b>纪律二 · 加仓三条件（须同时满足）</b>：① 全市场成交重新放量至 1.6 万亿以上（今日 1.499 万亿 ❌）② 上涨占比维持 60% 以上（今日 67.1% ✅）③ 封板率回升至 60% 以上（今日 54.3% ❌）—— <b>今日不满足，明日继续观察</b>。</li>
+        <li><b>纪律三 · 主线切换速度应对</b>：今日为主线第 <b>35 次</b>横向切换（D-1 报告口径为第 34 次），单一主线仓位不超过 12%、单只个股不超过 5%；任何主线在<b>广度证伪（涨少跌多）、龙头公告风险提示或高位股跌停</b>时立即清仓 —— 今日的现成范例是格尔软件跌停与消费链由涨转跌。</li>
+        <li><b>纪律四 · 事件前不加仓</b>：12 月中下旬美联储会议前不新增商品链、外需链与高估值成长仓位；12-15 欧盟 FSD 表决前汽车仓不加仓；G20 AI 议题（12-15）前不新增算力 / 半导体敞口。</li>
+        <li><b>纪律五 · 天气变量的时间窗</b>：电力主线的直接催化是 13—15 日雨雪冰冻，<b>窗口只剩 1—2 天</b>；寒潮提前结束或用电需求证伪时，电力仓按脉冲处理、只留底仓 —— 不加不减的模糊状态不可取。</li>
+        <li><b>最终倾向</b>：<b>偏多但主动降档</b> —— 今日是「广度强（67.1%）+ 主线清晰（电力四口径通过、汽车内外共振）+ 政策底稳（稳市机制 + 降准降息 + 汇金类平准基金）」的一天；但「量能缩 2,258 亿 + 封板率 54.3% 触发降仓 + 科技链连续三日退潮 + 消费链由涨转跌」四条同时成立，因此按「<b>三至四成仓位、单主线不超过 12%、电力持有 + 汽车试仓 + 科技清零</b>」执行，等封板率回升与成交重新放量再谈加仓。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="data-note note-gap-lg">
+    <strong>📊 数据来源清单（全部为 2026-12-14 当日数据）：</strong><br>
+    ✅ <a href="https://news.10jqka.com.cn/20261214/c682845822.shtml" target="_blank">同花顺 · A股收评（15:00）</a> —— 指数涨跌幅、成交额 14,990 亿与缩量 2,258 亿、涨幅居前板块（汽车整车 / 电网设备 / 电力 / 猪肉 / 中药）、跌幅居前板块（光刻机 / 半导体 / 量子科技 / 电子身份证 / 软件开发）、主力净流入 TOP3、涨停天梯、热点概览与消息面<br>
+    ✅ <a href="https://news.10jqka.com.cn/20261214/c682845873.shtml" target="_blank">同花顺 · ETF 收评（15:02）</a> —— ETF 涨跌榜与溢价率、中东局势与原油机构观点（福能期货）、卫健委《综合医院中西医协同能力提升行动方案》、泡泡玛特与蜜雪冰城消息面<br>
+    ✅ 证券时报（当日多篇 · <b>非同源第二来源</b>）：<a href="https://www.stcn.com/article/detail/4379763.html" target="_blank">电力板块，涨停潮（数据宝 14:36）</a> · <a href="https://www.stcn.com/article/detail/4379671.html" target="_blank">异动！杭州热电 2 连板！电力股，集体爆发（13:11）</a> · <a href="https://www.stcn.com/article/detail/4379653.html" target="_blank">直线拉升！精锻科技 20% 涨停！汽车板块，传来大消息（券商中国 13:11）</a> · <a href="https://www.stcn.com/article/detail/4379752.html" target="_blank">午后突发！闽东电力，急拉后强势封板（14:31）</a> · <a href="https://www.stcn.com/article/detail/4379557.html" target="_blank">突然拉升！浙江荣泰，涨停（人形机器人）</a> · <a href="https://www.stcn.com/article/detail/4379521.html" target="_blank">大晟文化，1 分钟直线拉涨停（游戏）</a> · <a href="https://www.stcn.com/article/detail/4378465.html" target="_blank">国常会对贯彻落实中央经济工作会议决策部署作出安排</a> · <a href="https://www.stcn.com/article/detail/4378466.html" target="_blank">全国金融系统工作会议 · 健全用好稳市机制</a><br>
+    ✅ <a href="https://zhibo.sina.com.cn/" target="_blank">新浪财经 7×24 直播</a> —— <b>非同源第二来源</b>：收盘快讯「A股收盘，上证指数涨 0.10%，深证成指涨 0.60%，创业板指涨 0.25%」、<b>主力资金口径（净流出 89.10 亿 / 储能 +41.42 亿 / TMT -86.56 亿 / 比亚迪净买入 8.72 亿 / 华胜天成净卖出 8.90 亿）</b>、ETF 两市成交 5,323.54 亿与分类型、猪肉均价 15.36 元/公斤、财政部 5.23 亿元越冬资金、南向净买入 40 亿港元、商品期货与国债期货收盘、私募 ETF 持仓 32.48 亿份<br>
+    ✅ 腾讯行情 <code>qt.gtimg.cn</code> —— 六大指数收盘点位 / 涨跌额 / 涨跌幅 / 最高最低 / 成交额，约 110 只个股与 8 只港股（长城汽车 +14.75%、比亚迪股份 +5.97%、蔚来-SW +5.40% 等）实时行情<br>
+    ✅ 新浪行情 <code>vip.stock.finance.sina.com.cn</code> —— <b>全市场 5,581 只个股涨跌扫描</b>（涨 3,743 / 跌 1,672 / 平 166）、49 个行业板块涨跌幅与成分涨跌家数、172 个概念板块涨跌幅、ETF 涨跌榜<br>
+    ✅ 东方财富 <code>push2ex.eastmoney.com</code> —— <b>涨停池（tc=50，含 lbc 连板数与封单金额）、跌停池（tc=6）、炸板池（tc=42）</b><br>
+    ⚠️ <span class="warn-text">未能采信</span>：东方财富 <code>push2.eastmoney.com</code> 行情域名本次抓取全程阻断，导致申万一级行业涨跌家数与板块主力净流入（f62）逐板块扫描缺失，相关位置已用新浪行业口径替代并在模块②③标注。
+  </div>
+
+  <div class="footer">
+    📅 数据日期：2026-12-14（周一收盘）· 下一个交易日：2026-12-15（周二）<br>
+    📊 数据来源：同花顺收评（A股 / ETF）· 证券时报 · 新浪财经 7×24 直播 · 新浪行情 · 腾讯行情 · 东方财富涨跌停池<br>
+    ⚠️ 免责声明：本报告所有数据均来自公开渠道，已尽力做多源交叉核验并明确标注数据缺口与口径差异；板块资金流向存在「同花顺概念口径」与「新浪资金口径」两套体系，不可直接等同；同花顺 news / stock 两域同源，仅计为 1 个来源。<b>本报告为盘面复盘记录，不构成任何投资建议，据此操作风险自担。</b>
+  </div>
+</body>
+</html>
