@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-25 A股复盘 · 主线第43次切换 · 广度崩塌13.1% · 放量下跌 · 稀土与红利接棒算力</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #0f1419 100%);
+    color: #e8eef5; min-height: 100vh; padding: 24px; line-height: 1.6;
+  }
+  .container { max-width: 1500px; margin: 0 auto; }
+
+  .header { position: relative; overflow: hidden;
+    background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(245,158,11,0.16), rgba(168,85,247,0.10));
+    border: 1px solid rgba(16,185,129,0.35); border-radius: 20px; padding: 36px; margin-bottom: 24px; }
+  .header::before { content: ""; position: absolute; top: -80px; right: -60px; width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(16,185,129,0.35), rgba(16,185,129,0) 70%); border-radius: 50%; }
+  .header h1 { position: relative; font-size: 34px; font-weight: 700; margin-bottom: 10px;
+    background: linear-gradient(90deg, #34d399, #fbbf24, #c084fc);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .header .subtitle { position: relative; color: #cbd5e1; font-size: 15px; margin-bottom: 14px; }
+  .badges { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { display: inline-block; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .badge-success { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
+  .badge-warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+  .badge-source { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+  .badge-purple { background: rgba(168,85,247,0.16); color: #c084fc; border: 1px solid rgba(168,85,247,0.4); }
+  .badge-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+
+  .data-note { border: 1px dashed rgba(148,163,184,0.3); border-radius: 12px; padding: 18px 20px;
+    margin-bottom: 20px; background: rgba(15,23,42,0.5); color: #cbd5e1; font-size: 13px; line-height: 1.9; }
+  .data-note strong { color: #f1f5f9; }
+  .data-note.note-gap { margin-top: 14px; }
+  .data-note.note-gap-lg { margin-top: 20px; }
+  .data-note a { color: #7dd3fc; text-decoration: none; }
+  .data-note a:hover { text-decoration: underline; }
+  .ok { color: #6ee7b7; font-weight: 700; }
+  .warn-text { color: #fbbf24; font-weight: 700; }
+  .danger-text { color: #fca5a5; font-weight: 700; }
+  .info-text { color: #7dd3fc; font-weight: 700; }
+  .purple-text { color: #c084fc; font-weight: 700; }
+
+  .theme-banner { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(16,185,129,0.04));
+    border-left: 5px solid #10b981; border-top: 1px solid rgba(16,185,129,0.25);
+    border-right: 1px solid rgba(16,185,129,0.25); border-bottom: 1px solid rgba(16,185,129,0.25);
+    margin-bottom: 22px; }
+  .theme-banner .icon { font-size: 32px; line-height: 1; }
+  .theme-banner .text h3 { font-size: 19px; color: #f1f5f9; margin-bottom: 8px; }
+  .theme-banner .text p { font-size: 13.5px; color: #cbd5e1; line-height: 1.75; margin-bottom: 8px; }
+  .theme-banner.warn { background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(245,158,11,0.04));
+    border-left-color: #f59e0b; border-top-color: rgba(245,158,11,0.25);
+    border-right-color: rgba(245,158,11,0.25); border-bottom-color: rgba(245,158,11,0.25); }
+  .theme-banner.danger { background: linear-gradient(135deg, rgba(239,68,68,0.18), rgba(239,68,68,0.04));
+    border-left-color: #ef4444; border-top-color: rgba(239,68,68,0.25);
+    border-right-color: rgba(239,68,68,0.25); border-bottom-color: rgba(239,68,68,0.25); }
+
+  .section-title { font-size: 22px; font-weight: 700; margin: 32px 0 16px; padding-left: 14px;
+    border-left: 4px solid #34d399; color: #f1f5f9; }
+  .section-title.warn { border-left-color: #fbbf24; }
+  .section-title.info { border-left-color: #38bdf8; }
+  .section-title.danger { border-left-color: #ef4444; }
+  .section-title.ok { border-left-color: #34d399; }
+
+  .dashboard { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .index-card { position: relative; background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; transition: transform .2s, box-shadow .2s; }
+  .index-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+  .index-card.ok { border-top: 3px solid #34d399; }
+  .index-card.danger { border-top: 3px solid #f87171; }
+  .index-card.warn { border-top: 3px solid #fbbf24; }
+  .index-card.info { border-top: 3px solid #38bdf8; }
+  .index-card .tag { position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 6px; }
+  .index-card .tag.danger { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .index-card .tag.ok { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+  .index-card .tag.warn { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .index-card .name { color: #94a3b8; font-size: 13px; margin-bottom: 10px; padding-right: 80px; }
+  .index-card .value { font-size: 25px; font-weight: 800; color: #f1f5f9; letter-spacing: -0.5px; }
+  .index-card.danger .value { color: #f87171; }
+  .index-card.ok .value { color: #34d399; }
+  .index-card.warn .value { color: #fbbf24; }
+  .index-card .change { font-size: 14px; font-weight: 700; margin-top: 4px; color: #f87171; }
+  .index-card.ok .change { color: #34d399; }
+  .index-card.warn .change { color: #fbbf24; }
+  .index-card .label { font-size: 12px; color: #94a3b8; margin-top: 8px; line-height: 1.6; }
+
+  .market-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .market-stats > * { min-width: 0; }
+  .stat-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; transition: transform .2s, box-shadow .2s; }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.32); }
+  .stat-card.up { border-top: 3px solid #34d399; }
+  .stat-card.danger { border-top: 3px solid #f87171; }
+  .stat-card.warn { border-top: 3px solid #fbbf24; }
+  .stat-card.info { border-top: 3px solid #38bdf8; }
+  .stat-card .stat-name { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+  .stat-card .stat-value { font-size: 26px; font-weight: 800; color: #f1f5f9; }
+  .stat-card.up .stat-value { color: #34d399; }
+  .stat-card.danger .stat-value { color: #f87171; }
+  .stat-card.warn .stat-value { color: #fbbf24; }
+  .stat-card.info .stat-value { color: #38bdf8; }
+  .stat-card .stat-label { font-size: 12px; color: #94a3b8; margin-top: 8px; line-height: 1.65; }
+
+  .flow-table { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 8px 20px; margin-bottom: 16px; }
+  .flow-row { display: grid; grid-template-columns: 64px 1.3fr 0.95fr 1.5fr 1.7fr; gap: 10px;
+    align-items: center; padding: 13px 0; border-bottom: 1px dashed rgba(148,163,184,0.15); font-size: 14px; }
+  .flow-row:last-child { border-bottom: none; }
+  .flow-row.header { color: #94a3b8; font-size: 12px; font-weight: 700; border-bottom: 1px solid rgba(148,163,184,0.35); }
+  .flow-rank { width: 26px; height: 26px; border-radius: 50%; background: rgba(56,189,248,0.18);
+    color: #7dd3fc; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+  .flow-name { color: #f1f5f9; font-weight: 700; }
+  .flow-val { font-weight: 800; color: #34d399; font-variant-numeric: tabular-nums; }
+  .flow-val.out { color: #f87171; }
+  .flow-val.up { color: #34d399; }
+  .flow-val.warn { color: #fbbf24; }
+  .flow-val.down { color: #f87171; }
+  .flow-rank.out { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .flow-comment { color: #cbd5e1; font-size: 12.5px; line-height: 1.7; }
+
+  .mainlines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mainlines > * { min-width: 0; }
+  .mainline-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; border-top: 3px solid #34d399; transition: transform .2s, box-shadow .2s; }
+  .mainline-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+  .mainline-card.danger { border-top-color: #f87171; }
+  .mainline-card.warn { border-top-color: #fbbf24; }
+  .mainline-rank { font-size: 11px; font-weight: 800; color: #7dd3fc; letter-spacing: 1px; margin-bottom: 6px; }
+  .mainline-title { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 10px; line-height: 1.45; }
+  .mainline-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+    background: rgba(16,185,129,0.16); color: #6ee7b7; margin: 0 6px 10px 0; }
+  .mainline-tag.danger { background: rgba(239,68,68,0.16); color: #fca5a5; }
+  .mainline-tag.warn { background: rgba(245,158,11,0.16); color: #fbbf24; }
+  .mainline-card p { font-size: 13px; color: #cbd5e1; line-height: 1.8; margin-bottom: 8px; overflow-wrap: anywhere; }
+  .mainline-card b { color: #f1f5f9; }
+  .timeline { background: rgba(15,23,42,0.6); border-radius: 10px; padding: 12px 14px; margin: 10px 0;
+    font-size: 12.4px; color: #cbd5e1; line-height: 1.85; border-left: 3px solid rgba(148,163,184,0.35);
+    overflow-wrap: anywhere; word-break: break-word; }
+  .timeline .tl-head { font-size: 11px; font-weight: 800; color: #94a3b8; letter-spacing: .5px; margin-bottom: 6px; }
+  .timeline .dir-up { color: #6ee7b7; font-weight: 800; }
+  .timeline .dir-hold { color: #fbbf24; font-weight: 800; }
+  .timeline .dir-down { color: #fca5a5; font-weight: 800; }
+  .timeline .dir-cut { color: #c084fc; font-weight: 800; }
+  .stock-pool { font-size: 12px; color: #94a3b8; margin-top: 8px; overflow-wrap: anywhere; }
+  .stock-pool b { color: #7dd3fc; }
+
+  .ladder { display: flex; flex-direction: column; gap: 12px; }
+  .ladder-row { display: flex; gap: 14px; align-items: flex-start; background: rgba(30,41,59,0.6);
+    border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 16px 18px; }
+  .ladder-tag { flex: 0 0 96px; text-align: center; font-size: 12px; font-weight: 800; padding: 6px 8px; border-radius: 8px; }
+  .ladder-tag.lv-1 { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .ladder-tag.lv-2 { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .ladder-tag.lv-3 { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+  .ladder-tag.lv-4 { background: rgba(168,85,247,0.18); color: #c084fc; }
+  .ladder-tag.lv-dt { background: rgba(239,68,68,0.28); color: #fca5a5; }
+  .ladder-tag.lv-lt { background: rgba(56,189,248,0.10); color: #7dd3fc; }
+  .ladder-body { font-size: 13px; color: #cbd5e1; line-height: 1.85; }
+  .ladder-body b { color: #f1f5f9; }
+
+  .etf-table { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 8px 20px; }
+  .etf-row { display: grid; grid-template-columns: 56px 1.4fr 0.9fr 1.1fr 1.6fr; gap: 10px; align-items: center;
+    padding: 13px 0; border-bottom: 1px dashed rgba(148,163,184,0.15); font-size: 14px; }
+  .etf-row:last-child { border-bottom: none; }
+  .etf-row.header { color: #94a3b8; font-size: 12px; font-weight: 700; border-bottom: 1px solid rgba(148,163,184,0.35); }
+  .etf-rank { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 800; }
+  .etf-rank.up { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+  .etf-rank.down { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .etf-val { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .etf-val.up { color: #34d399; }
+  .etf-val.down { color: #f87171; }
+  .etf-name { color: #f1f5f9; font-weight: 700; }
+  .etf-code { color: #94a3b8; font-size: 12px; }
+  .etf-comment { color: #cbd5e1; font-size: 12.5px; }
+
+  .fin-table { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 8px 20px; }
+  .fin-row { display: grid; grid-template-columns: 1.15fr 1.55fr 2.3fr; gap: 12px; align-items: start;
+    padding: 14px 0; border-bottom: 1px dashed rgba(148,163,184,0.15); font-size: 13px; }
+  .fin-row:last-child { border-bottom: none; }
+  .fin-row.header { color: #94a3b8; font-size: 12px; font-weight: 700; border-bottom: 1px solid rgba(148,163,184,0.35); }
+  .fin-name { color: #f1f5f9; font-weight: 700; line-height: 1.6; }
+  .fin-val { color: #cbd5e1; line-height: 1.7; }
+  .fin-val.up { color: #6ee7b7; }
+  .fin-val.down { color: #fca5a5; }
+  .fin-val.warn { color: #fbbf24; }
+  .fin-val.info { color: #7dd3fc; }
+  .fin-comment { color: #cbd5e1; line-height: 1.75; }
+
+  .conclusion { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px 22px; border-left: 3px solid #ef4444; margin-bottom: 14px; }
+  .conclusion.ok { border-left-color: #34d399; }
+  .conclusion.warn { border-left-color: #fbbf24; }
+  .conclusion.info { border-left-color: #38bdf8; }
+  .conclusion-title { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 12px; }
+  .conclusion-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .conclusion-item:last-child { margin-bottom: 0; }
+  .conclusion-item .num { flex: 0 0 20px; height: 20px; border-radius: 50%; background: #ef4444; color: #fff;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 3px; }
+  .conclusion.ok .conclusion-item .num { background: #10b981; }
+  .conclusion.warn .conclusion-item .num { background: #f59e0b; }
+  .conclusion.info .conclusion-item .num { background: #0ea5e9; }
+  .conclusion-item p { font-size: 13.5px; color: #cbd5e1; line-height: 1.8; }
+  .conclusion-item p b { color: #f1f5f9; }
+
+  .conflict-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .conflict-grid > * { min-width: 0; }
+  .conflict-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; }
+  .conflict-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 12px; }
+  .view-a, .view-b { border-radius: 10px; padding: 12px 14px; font-size: 12.8px; line-height: 1.8; margin-bottom: 10px; }
+  .view-a { background: rgba(16,185,129,0.08); border-left: 3px solid #10b981; color: #cbd5e1; }
+  .view-b { background: rgba(239,68,68,0.08); border-left: 3px solid #ef4444; color: #cbd5e1; }
+  .view-a b, .view-b b { color: #f1f5f9; }
+  .verdict { background: rgba(168,85,247,0.10); border-left: 3px solid #a855f7; border-radius: 10px;
+    padding: 12px 14px; font-size: 12.8px; line-height: 1.8; color: #e8eef5; }
+  .verdict b { color: #c084fc; }
+
+  .signal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+  .signal-grid > * { min-width: 0; }
+  .signal-card { position: relative; background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; border-left: 4px solid #38bdf8; }
+  .signal-card .signal-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 10px; }
+  .signal-card p { font-size: 13px; color: #cbd5e1; line-height: 1.8; }
+  .signal-card b { color: #7dd3fc; }
+  .signal-card.warn { border-left-color: #fbbf24; }
+  .signal-card.warn b { color: #fbbf24; }
+  .signal-card.danger { border-left-color: #ef4444; }
+  .signal-card.danger b { color: #fca5a5; }
+
+  .strategy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .strategy-grid > * { min-width: 0; }
+  .strategy-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; border-left: 4px solid #34d399; }
+  .strategy-card.warn { border-left-color: #fbbf24; }
+  .strategy-card.danger { border-left-color: #ef4444; }
+  .strategy-card.info { border-left-color: #38bdf8; }
+  .strategy-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 10px; }
+  .strategy-list { list-style: none; }
+  .strategy-list li { font-size: 13px; color: #cbd5e1; line-height: 1.8; padding-left: 16px; position: relative; margin-bottom: 5px; }
+  .strategy-list li::before { content: "▶"; position: absolute; left: 0; font-size: 9px; color: #64748b; top: 5px; }
+  .strategy-list li b { color: #f1f5f9; }
+
+  .footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 32px; padding: 16px;
+    border-top: 1px solid rgba(148,163,184,0.10); line-height: 2; }
+
+  .flow-row.header, .etf-row.header, .fin-row.header {
+    background: none; border: none; border-bottom: 1px solid rgba(148,163,184,0.35);
+    border-radius: 0; padding: 13px 0; margin-bottom: 0; position: static; overflow: visible;
+  }
+  .flow-row.header::before, .etf-row.header::before, .fin-row.header::before { content: none; }
+
+  @media (max-width: 1024px) {
+    .dashboard { grid-template-columns: repeat(2, 1fr); }
+    .market-stats { grid-template-columns: repeat(2, 1fr); }
+    .signal-grid, .mainlines { grid-template-columns: 1fr; }
+    .conflict-grid, .strategy-grid { grid-template-columns: 1fr; }
+    .fin-row, .flow-row, .etf-row { grid-template-columns: 1fr; }
+    .ladder-row { flex-direction: column; }
+    .ladder-tag { flex: none; align-self: flex-start; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 22px; }
+    .header h1 { font-size: 24px; }
+    .dashboard, .market-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🧨 2026-12-25 A股复盘 · 主线第 43 次切换 · 广度崩塌 13.1% · 放量下跌 · 红利与稀土接棒算力</h1>
+    <div class="subtitle">沪指 3557.74（-0.72%）· 深成指 -1.60% · 创业板指 -2.18% · 科创50 -2.25% · 北证50 -3.47% · 成交 12,350 亿（放量 292 亿）· 上涨占比 13.1%</div>
+    <div class="badges">
+      <span class="badge badge-success">🟢 稀土永磁 + 固态电池 + 大金融三线接棒 · 涨停 24 只</span>
+      <span class="badge badge-source">📅 数据日期 2026-12-25（周五收盘）</span>
+      <span class="badge badge-source">📊 同花顺 / 新浪财经 / 腾讯财经 / 东方财富 / 证券时报</span>
+      <span class="badge badge-danger">🔴 下跌 4,788 只 · 跌停 66 只 · 封板率降至 61.5%</span>
+      <span class="badge badge-warn">🟡 沪指连续第三日收于 3,600.54 下方 · 创 12-23 以来新低</span>
+      <span class="badge badge-danger">🔴 12-23 复盘文档缺失（D-2 以证券时报 12-23 收评补记）</span>
+    </div>
+  </div>
+
+  <div class="data-note">
+    <strong>📌 数据口径与双源验证：</strong><br>
+    ✅ <span class="ok">五大指数点位与涨跌幅</span> —— 新浪财经行情接口（hq.sinajs.cn）与腾讯财经行情接口（qt.gtimg.cn）逐项一致：沪 3,557.74 / -0.72%（昨收 3,583.72）/ 高 3,600.39 / 低 3,555.59；深 10,310.05 / -1.60%；创 2,189.33 / -2.18%；科创50 1,234.62 / -2.25%；北证50 768.51 / -3.47%。同花顺《A股收评》「上证指数跌0.72%、深证成指跌1.6%、创业板指跌2.18%、北证50跌3.47%、科创50指数跌2.25%」为第三源（新浪口径沪指为 -0.73%，差 0.01pct 为四舍五入差异）。<br>
+    ✅ <span class="ok">三市成交额</span> —— 同花顺收评 12,350 亿（较上日放量 292 亿）；腾讯行情分项 沪 5,563.86 + 深 6,701.11 + 北证 86.23 = 12,351.20 亿；新浪全样本（5,584 只 A 股）自行加总 12,346 亿。三口径互相吻合（最大差 5 亿为统计截断）。<br>
+    ✅ <span class="ok">上涨 / 下跌家数</span> —— 新浪行情全样本逐只统计：上涨 734 / 下跌 4,788 / 平盘 62，上涨占比 13.1%、下跌占比 85.7%；同花顺收评「全市场超 4,700 只个股下跌」双源一致；证券时报 12-25 午评「全市场超 4,600 只个股下跌、成交额逾 7,800 亿元」为盘中第三点。<br>
+    ✅ <span class="ok">涨停 / 跌停 / 炸板</span> —— 东方财富涨停池 24 只、跌停池 66 只、炸板池 15 只；封板率 = 24 ÷ (24 + 15) = 61.5%（12-24 为 74.1%）；晋级率 = 今日 2 板及以上 7 只 ÷ 昨日涨停池 63 只 = 11.1%（12-24 为 25.0%）。同花顺收评「涨停天梯榜」列 4 连板 1 只、3 连板 2 只、2 连板 4 只，与东财池逐只一致。<br>
+    ✅ <span class="ok">领涨 / 领跌板块</span> —— 同花顺收评名单（领涨：保险、稀土永磁、银行、证券、港口航运、电池；领跌：AI 视频、短剧游戏、电机、CPO、减速器、环保设备、半导体、人形机器人）+ 证券时报 12-25 午评名单（领涨：保险、银行、证券、多元金融、交通设施；领跌：半导体、元器件、公共交通、传媒娱乐、互联网）+ 新浪行业 / 概念接口涨跌幅（金融行业 +0.74%、公路桥梁 +0.91%、海上丝路 +2.29%、信息安全 +2.00%、电子器件 -3.19%、传媒娱乐 -4.05%、机器人概念 -2.60%）三源交叉。<br>
+    ✅ <span class="ok">ETF 涨跌</span> —— 同花顺《ETF收评》6 只涨跌名单与新浪财经行情接口逐只复核一致：159612 +1.68% / 513350 +1.64% / 159933 +1.58% / 588710 -5.24% / 589020 -4.79% / 560780 -4.75%；另核 159272 -3.02%、159050 -3.07%、512480 -3.19%、510300 -0.70%。<br>
+    ⚠️ <span class="warn-text">口径差异与数据缺口</span> —— ① <b>12-23（D-2）复盘文档缺失</b>：D-2 板块表现以证券时报 12-23 收评为补记来源（转引自 12-24 复盘文档），缺失项未做推算；② 东方财富 push2 行情主域（push2.eastmoney.com）本次不可达，申万一级行业口径主力净流入与板块资金流缺失（模块 ③ 采用同花顺概念口径，领涨 / 领跌名单由同花顺 + 证券时报 + 新浪三源替代）；③ 主力资金 TOP3 仅披露同花顺披露的前三名，未补 4-10 名；④ 同花顺两域（news. / stock.）同源，仅计 1 个来源；⑤ 两融余额、当日新增机构点评未取得更新值；⑥ 金融地产ETF(159933) 今日成交额仅 599 万元，价格信号参考价值有限；⑦ 美《2026年出口管制现代化法案》细则与中方反制落地进展未检索到新增公告。<br>
+    🔴 <span class="danger-text">衍生数据说明</span> —— 振幅 =（当日最高 − 最低）÷ 昨收，由腾讯行情高低点现场计算；封板率 = 涨停 ÷（涨停 + 炸板）；晋级率 = 今日 2 板及以上家数 ÷ 昨日东财涨停池家数；上涨占比由新浪全样本 5,584 只逐只统计得出。
+  </div>
+
+  <div class="theme-banner danger">
+    <div class="icon">🧨</div>
+    <div class="text">
+      <h3>🧨 核心定性：主线第 43 次横向切换 —— 「稀土永磁 + 固态电池 + 大金融红利」接棒「人形机器人」，但这是「放量下跌日」而非普涨切换日：沪指 3,557.74 连续第三日收于 3,600.54 下方并创 12-23 以来新低、上涨占比自 52.6% 崩塌至 13.1%、跌停自 14 只放大至 66 只、封板率自 74.1% 降至 61.5% —— 按 12-22 风控纪律，总仓位维持三成且不加不减</h3>
+      <p>① <b>指数层面：五指数全绿，小盘与成长最弱。</b>沪 -0.72% / 深 -1.60% / 创 -2.18% / 科创50 -2.25% / 北证50 -3.47% —— 深成指与创业板指<b>双双收在全天最低点</b>（10,310.05 / 2,189.33），尾盘无护盘迹象；沪指最低 3,555.59，为 12-23 以来新低，连续第三日收于 11-30 大阳线开盘价 3,600.54 下方（12-23 3,578.63 → 12-24 3,583.72 → 今日 3,557.74），3,600 攻防战明确失守。</p>
+      <p>② <b>量价背离：放量下跌。</b>三市成交 12,350 亿较上日<b>放量 292 亿</b>，但方向是下跌而非反弹 —— 与 12-24「缩量 1,132 亿却收红」刚好相反。两日合计成交 24,408 亿，属高位放量出货形态而非缩量磨底。</p>
+      <p>③ <b>广度是今日最坏的信号：</b>上涨 734 只 / 下跌 4,788 只 / 平盘 62 只，上涨占比自 52.6% 崩塌至 13.1%（12-22 为 20.0%），接近「单边杀跌」区间；跌停自 12-24 的 14 只放大至 <b>66 只（放大 4.7 倍）</b>，跌停池中瑞芯微 603893（成交 54.36 亿）、常山北明 000158（50.48 亿）、九安医疗 002432（27.87 亿）、海能达 002583（23.34 亿）、浙大网新 600797 等均为前期科技主线成员 —— 12-22 崩塌的 AI 安全线与 12-24 爆发的机器人线在同一日被同时清算。</p>
+      <p>④ <b>新主线是「三条窄线」而非集群。</b>同花顺领涨名单为保险、稀土永磁、银行、证券、港口航运、电池 —— 前四者加港口航运属<b>高股息红利口径</b>（新浪行业仅金融行业 +0.74%、公路桥梁 +0.91%、酿酒 +0.15% 三行业收红），电池 + 稀土永磁为个股级脉冲（东财涨停池 24 只分散在 18 个行业，软件 4 / 电池 3 最多，无 20 只级集群）。资金面同步印证：主力 TOP3 全部为权重与低估值口径（证金持股 +20.88 亿、中特估100 +18.2 亿、跨境支付 CIPS +8.98 亿，合计 +48.06 亿），较 12-24 机器人系合计 +295.12 亿<b>骤降 84%</b>。</p>
+      <p>⑤ <b>科技端是今日的主要失血点。</b>CPO / 减速器 / 半导体 / 人形机器人 / 电机 / 环保设备占据同花顺领跌名单后半；瑞芯微触及跌停、珂玛科技 301611 -18.16%（成交 15.44 亿）、视涯科技 688781 -16.92%；机器人ETF富国(159272) -3.02%、机器人ETF广发(159050) -3.07% —— <b>12-24 的机器人主线在一日之内完整退潮</b>，加仓条件「机器人 ETF 连续 2 日红盘 + 集群 ≥15 只」仅 1 日即告失效。</p>
+      <p>⑥ <b>情绪三指标同步恶化：</b>涨停 24（12-24 为 63）/ 跌停 66（14）/ 炸板 15（22）；封板率 61.5%（12-24 为 74.1%）；晋级率 11.1%（12-24 为 25.0%）；上涨占比 13.1%（52.6%）。<b>四指标同时低于 12-24，且全部低于 12-22 崩塌日的对应值</b> —— 今日是本轮调整以来最差的一天。</p>
+    </div>
+  </div>
+
+  <div class="section-title">📊 一、五大核心指数表现</div>
+  <div class="dashboard">
+    <div class="index-card danger">
+      <div class="name">沪市 · 上证指数（000001）</div>
+      <div class="value">3,557.74</div>
+      <div class="change">-25.98 · -0.72%</div>
+      <div class="label">最高 3,600.39 / 最低 3,555.59 · 振幅 1.25% · 沪市成交 5,563.86 亿<br>低开 3,578.35 后全天单边下行，<b style="color:#f87171">收 3,557.74 创 12-23 以来新低，连续第三日收于 3,600.54（11-30 大阳线开盘价）下方</b></div>
+    </div>
+    <div class="index-card danger">
+      <div class="name">深市 · 深证成指（399001）</div>
+      <div class="value">10,310.05</div>
+      <div class="change">-168.01 · -1.60%</div>
+      <div class="label">最高 10,519.89 / 最低 10,310.05 · 振幅 2.00% · 深市成交 6,701.11 亿<br><b style="color:#f87171">收在全天最低点</b>，盘中翻红后一路下杀，无尾盘护盘</div>
+    </div>
+    <div class="index-card danger">
+      <div class="name">成长 · 创业板指（399006）</div>
+      <div class="value">2,189.33</div>
+      <div class="change">-48.71 · -2.18%</div>
+      <div class="label">最高 2,250.14 / 最低 2,189.33 · 振幅 2.72% · 创业板成交 3,046.65 亿<br><b style="color:#f87171">收在全天最低点</b>，AI 视频 / 短剧游戏 / CPO / 减速器四大科技方向同步杀跌</div>
+    </div>
+    <div class="index-card danger">
+      <div class="name">科创 · 科创50（000688）</div>
+      <div class="value">1,234.62</div>
+      <div class="change">-28.44 · -2.25%</div>
+      <div class="label">最高 1,266.81 / 最低 1,219.84 · 振幅 3.72% · 科创板成交 726.65 亿<br>最低 1,219.84 已跌破 12-24 的 1,219 附近支撑区，半导体设备 ETF 三只集体 -4.75%~-5.24%</div>
+    </div>
+    <div class="index-card danger">
+      <div class="name">小盘 · 北证50（899050）</div>
+      <div class="value">768.51</div>
+      <div class="change">-27.64 · -3.47%</div>
+      <div class="label">最高 796.41 / 最低 768.51 · 振幅 3.50% · 北证成交 86.23 亿<br>五指数最弱，收在全天最低点 —— 微盘股指数盘初一度跌超 3%，<b style="color:#f87171">小微盘杀跌最彻底</b></div>
+    </div>
+  </div>
+  <div class="data-note">
+    📐 <b>振幅与成交口径：</b>振幅由腾讯行情高低点现场计算（沪 1.25% / 深 2.00% / 创 2.72% / 科创50 3.72% / 北证50 3.50%），五指数振幅均高于 12-24，波动率全面抬升。成交分项：沪 5,563.86 + 深 6,701.11 + 北证 86.23 = 12,351.20 亿（同花顺口径 12,350 亿）；ETF 两市成交 4,220.66 亿，较昨日收盘缩量 143.19 亿 —— <b>股票端放量 292 亿、ETF 端缩量 143 亿</b>，ETF 承接意愿同步走弱。
+  </div>
+
+  <div class="section-title info">💰 二、市场交易与资金信号</div>
+  <div class="market-stats">
+    <div class="stat-card danger">
+      <div class="stat-name">三市成交额</div>
+      <div class="stat-value">12,350 亿</div>
+      <div class="stat-label">较上日<b style="color:#f87171">放量 292 亿</b>（12-24 为 12,058 亿缩量 1,132 亿）—— <b style="color:#f87171">放量下跌</b>，方向与量能背离；仍差 150 亿未达 1.3 万亿，12-22 加仓条件①「成交重返 1.3 万亿上方并连续 2 日」<b>连续两日未达成</b>；两日合计成交 24,408 亿属高位放量出货形态</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-name">上涨 / 下跌家数</div>
+      <div class="stat-value">734 / 4,788</div>
+      <div class="stat-label">全市场 5,584 只（新浪全样本逐只统计，含北证 360 只），平盘 62 只；<b style="color:#f87171">上涨占比自 52.6% 崩塌至 13.1%</b>，逼近 12-22 的 20.0%；同花顺「超 4,700 只个股下跌」、证券时报午评「超 4,600 只个股下跌」双源一致</div>
+    </div>
+    <div class="stat-card warn">
+      <div class="stat-name">领涨 vs 领跌</div>
+      <div class="stat-value">红利 + 稀土 vs 算力 + AI 应用</div>
+      <div class="stat-label"><b>领涨：</b>保险、稀土永磁、银行、证券、港口航运、电池（同花顺）；证券时报：保险、银行、证券、多元金融、交通设施；新浪行业：公路桥梁 +0.91%、金融行业 +0.74%、酿酒 +0.15%，概念：海上丝路 +2.29%、信息安全 +2.00%<br><b>领跌：</b>AI 视频、短剧游戏、电机、CPO、减速器、环保设备、半导体、人形机器人（同花顺）；新浪行业：次新股 -5.19%、传媒娱乐 -4.05%、房地产 -3.61%、电子器件 -3.19%、机械 -3.00%</div>
+    </div>
+    <div class="stat-card info">
+      <div class="stat-name">ETF 涨跌结构</div>
+      <div class="stat-value">红利/海外 +1.6% vs 半导体 -5.24%</div>
+      <div class="stat-label">标普500ETF国泰(159612) +1.68%、标普油气ETF富国(513350) +1.64%、金融地产ETF(159933) +1.58% 领涨；<b style="color:#f87171">科创半导体设备ETF华泰柏瑞(588710) -5.24% 领跌</b>、589020 -4.79%、560780 -4.75%；机器人ETF富国(159272) -3.02%、广发(159050) -3.07% —— <b>12-24 的机器人主线在 ETF 端同步退潮</b>，与个股端完全同向，无背离</div>
+    </div>
+  </div>
+
+  <div class="section-title">🚰 三、主力资金净流入板块（同花顺概念口径）</div>
+  <div class="flow-table">
+    <div class="flow-row header">
+      <div>排名</div><div>板块 / 标的</div><div>主力净流入</div><div>口径 · 板块表现</div><div>备注</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank">1</div>
+      <div class="flow-name">证金持股</div>
+      <div class="flow-val up">+20.88 亿</div>
+      <div>同花顺概念口径 · 板块内 22 股上涨</div>
+      <div class="flow-comment">资金第一落点回到「国家队重仓权重」口径 —— 12-24 该榜首为机器人概念（+113.63 亿），方向已彻底反转</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank">2</div>
+      <div class="flow-name">同花顺中特估100</div>
+      <div class="flow-val up">+18.2 亿</div>
+      <div>同花顺概念口径 · 板块内 54 股上涨</div>
+      <div class="flow-comment">中字头权重承接红利资金，与新浪行业「金融行业 +0.74%」「超大盘 +0.38%（领涨农业银行）」互相印证</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-rank">3</div>
+      <div class="flow-name">跨境支付（CIPS）</div>
+      <div class="flow-val up">+8.98 亿</div>
+      <div>同花顺概念口径 · 板块内 2 股涨停 / 29 股上涨</div>
+      <div class="flow-comment">金融科技中偏进攻的一条支线 —— 今日唯一同时具备「净流入 + 涨停股 + 题材属性」的落点</div>
+    </div>
+  </div>
+  <div class="data-note">
+    📐 <b>资金口径说明：</b>TOP3 为<b>同花顺概念口径</b>（主题 / 概念，非申万一级行业），三概念合计 <b>+48.06 亿</b> —— 较 12-24「机器人概念 +113.63 亿 + 人形机器人 +111.69 亿 + 新能源汽车 +69.8 亿 = +295.12 亿」<b>骤降 84%</b>，且榜首由题材类彻底切换为权重 / 低估值类。⚠️ 东财 push2 板块资金流主域本次不可达，申万一级行业口径主力净流入缺失（数据缺口）；三概念成分与个股存在重叠（证金持股与中特估100 成分交叉），仅可作方向定性参考，不可将 TOP3 之和视作独立增量。⚠️ 按 SOP「仅披露 TOP3」，不补 4-10 名。
+  </div>
+
+  <div class="section-title">🧬 四、今日主线板块与逻辑（三段式时间脉络：D-2 12-23 → D-1 12-24 → 今日 12-25）</div>
+  <div class="mainlines">
+    <div class="mainline-card">
+      <div class="mainline-rank">主线 01 · 🔼 升（新主线 · 稀土永磁 / 战略资源）</div>
+      <div class="mainline-title">稀土永磁：高盛上调 2027 年氧化镨钕供应缺口至 6,900 吨 + 工信部裁量权基准表落地，5 只个股涨停</div>
+      <div class="mainline-tag">新主线 · 供给缺口催化 · 防御属性</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-23（D-2 · ⚠️ 复盘文档缺失，以证券时报 12-23 收评补记，转引自 12-24 复盘文档）</b>：市场整体下探，沪指收 3,578.63 跌破 3,600.54；稀土方向未形成领涨记录（D-2 板块细节按数据缺口说明为准，不做推算）。<br>
+        <b>12-24（D-1）</b>：走弱 —— 稀土永磁未进入当日领涨名单（当日主线为减速器 / 人形机器人 / 医疗服务 / 数据安全），东财涨停池 63 只中无稀土永磁集群，资源端延续 12-23 的石化 / 贵金属 / 煤炭脉冲后回吐（石油 -2.12%、煤炭 -1.30%）。<br>
+        <b>12-25（今日）</b>：<span class="dir-up">🔼 升 —— 今日唯一形成涨停集群的方向</span>：盛和资源 600392 涨停（成交 14.95 亿，封单 1.70 亿，炸 2 次）、华宏科技 002645 涨停（成交 8.37 亿，封单 0.67 亿，炸 1 次）、科恒股份 300340 20cm 涨停（成交 3.35 亿，封单 0.17 亿，炸 2 次）、英洛华 000795 盘中涨停后炸板（最新 +6.21%）、中国稀土 000831 炸板（+4.32%）、五矿发展 600058 涨停；新浪概念「稀缺资源 +0.07%」（领涨 北方稀土 600111），行业「有色金属 -0.85%」。<br>
+        <span class="dir-up">🔼 升 —— 归因</span>：消息面 —— ① 高盛研报将 2027 年全球氧化镨钕供应缺口预测从约 2,400 吨上调至 <b>6,900 吨</b>，并判断瓶颈主要在冶炼分离环节；② 上海有色网（SMM）报价显示氧化镨钕现货 12/21、12/22 连续两日上涨，22 日均价较前一交易日上行 0.34%，持货商报价跟涨至高位、低价货源收紧；③ 工信部 12-23 印发《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》并自公布之日起施行。资金面 —— 主力 TOP2「证金持股 +20.88 亿」「中特估100 +18.2 亿」合计 +39.08 亿为权重 / 资源口径回流信号。技术面 —— 涨停池 24 只中小金属 1 只 + 贸易Ⅱ 1 只，<b>属个股级脉冲而非板块级放量</b>（新浪行业有色金属仍 -0.85%）。
+      </div>
+      <p><b>核心个股池：</b>盛和资源 600392（涨停，成交 14.95 亿，封单 1.70 亿）、华宏科技 002645（涨停，成交 8.37 亿）、科恒股份 300340（20cm 涨停）、英洛华 000795（炸板 +6.21%）、中国稀土 000831（炸板 +4.32%）、五矿发展 600058（涨停）、北方稀土 600111（新浪「稀缺资源」领涨股）</p>
+      <p style="color:#fbbf24">⚠️ 纪律提示：稀土具备「反内卷 + 出口管制 + 战略筹码」三重叙事，是本轮最适合穿越外部冲击的板块，但今日为<b>个股级而非板块级</b>启动（有色金属行业指数仍收跌）。确认条件：「下周稀土永磁概念 ≥5 只涨停 + 氧化镨钕现货价格连续第 3 日上涨 + 稀有金属 ETF 转红」三者同时满足，题材仓可升至上限；英洛华、中国稀土两只炸板股不参与。</p>
+    </div>
+    <div class="mainline-card">
+      <div class="mainline-rank">主线 02 · 🔼 升（新主线 · 固态电池 / 电池）</div>
+      <div class="mainline-title">固态电池：丰田宣布进入生产准备阶段 + EVTank 测算 2030 年 614.1GWh，电池链 4 只涨停</div>
+      <div class="mainline-tag">新主线 · 海外催化 · 制造升级</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-23（D-2 · ⚠️ 复盘文档缺失，转引自 12-24 复盘文档补记）</b>：科技方向延续弱势下探，电池未形成领涨（D-2 板块细节按数据缺口说明为准）。<br>
+        <b>12-24（D-1）</b>：走弱 —— 电池未进入当日领涨名单；12-24 收评记录「电池板块一度活跃」但未成主线，创业板电池ETF(158088) -2.19%，资源 / 电池端延续退潮。<br>
+        <b>12-25（今日）</b>：<span class="dir-up">🔼 升 —— 电池成为涨停池第二大行业（3 只）</span>：龙蟠科技 603906 涨停（成交 7.81 亿，封单 0.66 亿，炸 1 次）、科恒股份 300340 20cm 涨停（成交 3.35 亿，炸 2 次）、维科技术 600152 涨停（成交 5.49 亿，封单 0.27 亿，0 炸板）、金龙羽 002882 涨停（成交 3.40 亿，封单 0.11 亿）、宏工科技 301662 +10.76%（成交 4.30 亿）；新浪概念「固态电池 -0.50%」「锂电池 -0.35%」「钠电池 -0.03%」，电池ETF(159755) -0.29% 基本走平。<br>
+        <span class="dir-up">🔼 升 —— 归因</span>：消息面 —— 丰田表示其全固态电池研发已按既定时间表推进，<b>目前进入生产准备及产线工艺建设阶段，目标 2027-2028 年推向市场</b>；EVTank 测算到 2030 年全球固态电池出货量将达 614.1GWh、在动力电池中占比接近 30%、对应全球市场规模超 2,500 亿元。技术面 —— 板块指数微跌、个股涨停，<b>属结构性个股行情而非板块级启动</b>；同花顺领涨名单首次出现「电池」，但新浪行业口径尚无电池行业收红确认。
+      </div>
+      <p><b>核心个股池：</b>龙蟠科技 603906（涨停，成交 7.81 亿）、科恒股份 300340（20cm 涨停）、维科技术 600152（涨停，成交 5.49 亿）、金龙羽 002882（涨停，封单 0.11 亿）、宏工科技 301662（+10.76%）、圣阳股份（午评同花顺相关个股）</p>
+      <p style="color:#fbbf24">⚠️ 纪律提示：固态电池是 2027-2028 产业时间表，与「2027-01-01 津巴布韦锂精矿出口禁令生效」存在时间叠加 —— 锂资源端延续清零纪律不变，仅做电池制造与材料端，不博弈锂矿。确认条件：「电池 ETF 转红 + 固态电池概念 ≥3 只涨停连续 2 日」方可升仓；封单不足 0.3 亿的金龙羽不参与。</p>
+    </div>
+    <div class="mainline-card">
+      <div class="mainline-rank">主线 03 · 🔼 升（重获主导 · 大金融 / 高股息红利）</div>
+      <div class="mainline-title">大金融：银行 / 保险 / 证券 / 港口航运领涨，中信银行等 5 股创历史新高，港股通红利承接</div>
+      <div class="mainline-tag">防御主线 · 稳市催化 · 缩量窄幅</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-23（D-2 · ⚠️ 复盘文档缺失，转引自 12-24 复盘文档补记）</b>：防御端延续活跃但未形成新增领涨记录；沪指收 3,578.63 跌破 3,600.54。<br>
+        <b>12-24（D-1）</b>：🔽 退潮 —— 防御端全线退潮领跌：海南自贸区 -2.62%（海汽集团 603069 -7.84%、海南发展 002163 -6.43%）、乳业（阳光乳业 001318 -7.98%、一鸣食品 605179 -6.89%）、金健米业 600127 -5.76%、旅游及酒店 -1.07%、白酒领跌 —— <b>银行 / 保险未入当日领涨名单</b>，D-1 主线为机器人系。<br>
+        <b>12-25（今日）</b>：<span class="dir-up">🔼 升 —— 大金融重获主导，成为今日宽度最实的一条线</span>：同花顺领涨名单含<b>保险、银行、证券、港口航运</b>；证券时报午评「银行、保险、证券等大金融板块走强，中信银行股价盘中创历史新高」；个股 —— 招商港口 601022、青岛港 601298、瀚蓝环境 600323、华新建材 600801、<b>中信银行 601998 创历史新高</b>；新浪行业「公路桥梁 +0.91%」「金融行业 +0.74%」「交通运输 -1.08%」，概念「海上丝路 +2.29%」（领涨 盐田港 000088）「超大盘 +0.38%」（领涨 农业银行 601288）「互联金融 +0.49%」（领涨 电科网安 002868）；全样本统计：<b>银行 38 只涨 31 跌 5</b>（成交 266 亿）、证券 33 只涨 23 跌 5（成交 102 亿）。<br>
+        <span class="dir-up">🔼 升 —— 归因</span>：消息面 —— ① 12-24 央行行长潘功胜与证监会主席吴清举行会谈，<b>讨论进一步优化中央汇金公司类「平准基金」功能</b>，稳市信号强化权重与红利资产的确定性溢价；② 平安证券指出低利率环境延续背景下银行板块股息配置价值延续，<b>板块近 12 个月平均股息率 4.35%</b>，低估值、高股息兼具的国有大行仍值得关注。资金面 —— 主力 TOP3 全部为权重 / 低估值口径（证金持股 +20.88 亿、中特估100 +18.2 亿、跨境支付 CIPS +8.98 亿），与 12-24 机器人系三概念合计 +295.12 亿形成方向反转。技术面 —— 新浪行业仅 3 个行业收红，属<b>典型防御式窄幅普涨</b>，非进攻型放量。
+      </div>
+      <p><b>核心个股池：</b>中信银行 601998（创历史新高）、招商港口 601022（创历史新高）、青岛港 601298（创历史新高）、瀚蓝环境 600323（创历史新高）、华新建材 600801（创历史新高）、农业银行 601288（新浪「超大盘」领涨）、盐田港 000088（新浪「海上丝路」领涨）</p>
+      <p style="color:#fbbf24">⚠️ 纪律提示：红利底仓在 12-22 纪律中已减半（4%-5%），今日<b>不是加仓红利的好位置</b> —— 理由是上涨占比仅 13.1%、红利股同涨说明的是「资金无处可去」而非「资金看好」，一旦科技端企稳，红利会被反向抽血。确认条件：「沪指收复 3,600.54 + 成交重回 1.3 万亿上方」二者同时满足才回补红利仓；仅红利单独走强不构成加仓理由。</p>
+    </div>
+    <div class="mainline-card">
+      <div class="mainline-rank">主线 04 · 🔼 升（承接升级 · 量子科技 / 网络安全）</div>
+      <div class="mainline-title">量子科技 / 网安：恒宝股份 3 连板、天融信 2 连板、格尔软件尾盘涨停，新浪信息安全 +2.00%</div>
+      <div class="mainline-tag">延续升级 · 梯队完整 · 科技内部高低切</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-23（D-2 · ⚠️ 复盘文档缺失，转引自 12-24 复盘文档补记）</b>：科技方向延续弱势下探，网安未形成领涨集群。<br>
+        <b>12-24（D-1）</b>：🔼 修复 —— 数据安全 / 网络安全自 D-2 跌停集群修复，东信和平 002017 与恒宝股份 002104 双 2 连板，天融信 002212、恒银科技 603106、启明信息 002232、信雅达 600571、楚天龙 003040 封板，新浪信息安全 +2.19% 入选同花顺领涨名单。<br>
+        <b>12-25（今日）</b>：<span class="dir-up">🔼 升 —— 承接并升级为「量子科技」主线，梯队连续性为今日最佳</span>：恒宝股份 002104 <b>3 连板</b>（成交 20.73 亿，封单 1.57 亿，换手 25.66%，炸 2 次；证券时报记「5 天 4 板」）、天融信 002212 <b>2 连板</b>（成交 9.37 亿，封单 2.65 亿，换手 9.48%，0 炸板；证券时报记「8 天 4 板」）、格尔软件 603232 尾盘急拉涨停（成交 16.59 亿，封单 1.06 亿，换手 30.74%）、启明星辰 002439 涨停（成交 23.04 亿，封单 0.61 亿，炸 6 次）、海量数据 603138 涨停（成交 2.62 亿）、榕基软件 002474 涨停（成交 6.49 亿，炸 2 次）；新浪概念「信息安全 +2.00%」（领涨 启明星辰）「互联金融 +0.49%」（领涨 电科网安）；东财涨停池行业分布中<b>「软件开发」4 只为第一大行业</b>。<br>
+        <span class="dir-up">🔼 升 —— 归因</span>：消息面 —— 12-25 快讯「量子科技概念活跃」，同时 5G 概念 -4.05%、华为海思 -4.53% 收绿，属<b>科技内部高低切</b>而非科技整体回流。技术面 —— 恒宝（2→3 板）、天融信（1→2 板）连续两日晋级，叠加启明星辰 / 格尔软件 / 海量数据 / 榕基软件 4 只首板，构成「3 板 1 + 2 板 2 + 首板 4」的<b>完整梯队</b>，是今日唯一具备梯队连续性的题材。
+      </div>
+      <p><b>核心个股池：</b>恒宝股份 002104（3 连板，成交 20.73 亿，换手 25.66%）、天融信 002212（2 连板，封单 2.65 亿，0 炸板）、格尔软件 603232（尾盘涨停，成交 16.59 亿，换手 30.74%）、启明星辰 002439（涨停，成交 23.04 亿，炸 6 次）、海量数据 603138（涨停）、榕基软件 002474（涨停，成交 6.49 亿）</p>
+      <p style="color:#fbbf24">⚠️ 纪律提示：本条是 12-22「AI 安全一日游终结、高标团灭」后的第二次尝试，且是今日唯一梯队完整的题材，<b>但仍属预期型主线</b>（收入确认滞后 2-4 个季度）。观察仓 ≤2%，只做首板低位；恒宝股份换手 25.66%、炸 2 次，格尔软件换手 30.74%，<b>均不参与</b>。确认条件：「下周恒宝晋级 4 板 + 启明星辰不炸板 + 信息安全指数连续 2 日红盘」。</p>
+    </div>
+    <div class="mainline-card danger">
+      <div class="mainline-rank">主线 05 · 🔽 降（退潮 · AI 硬件 / 算力：半导体 / CPO / 减速器 / 人形机器人）</div>
+      <div class="mainline-title">AI 硬件全线杀跌：瑞芯微触及跌停、珂玛科技 -18.16%，机器人 ETF 双只 -3%，半导体设备 ETF 三只 -4.75%~-5.24%</div>
+      <div class="mainline-tag">退潮卡 · 一日游验证 · 出口管制压制</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-23（D-2 · ⚠️ 复盘文档缺失，转引自 12-24 复盘文档补记）</b>：科技方向延续弱势下探，机器人方向未形成领涨（板块细节按数据缺口说明为准，不做推算）。<br>
+        <b>12-24（D-1）</b>：🔼 爆发 —— 机器人链为当日唯一集群主线：斯菱智驱 301550 / 恒工精密 301261 双 20cm 涨停、双环传动 002472 涨停（成交 27.72 亿）、绿的谐波 688017 +13.53%（成交 55.52 亿）、柯力传感 603662 / 秦川机床 000837 / 宁波东力 002164 等 20 余股涨停；<b>机器人概念主力净流入 +113.63 亿、人形机器人 +111.69 亿包揽 TOP2</b>，TOP3 合计 +295.12 亿；机器人ETF富国(159272) +6.44%、广发(159050) +6.41%。<br>
+        <b>12-25（今日）</b>：<span class="dir-down">🔽 降 —— D-1 主线在 24 小时内完整退潮</span>：同花顺领跌名单含 <b>CPO、减速器、半导体、人形机器人、电机、环保设备</b>；个股 —— 瑞芯微 603893 触及跌停（成交 54.36 亿）、珂玛科技 301611 -18.16%（成交 15.44 亿）、视涯科技 688781 -16.92%、华是科技 301218 -13.98%、海天瑞声 688787 -13.18%、斯莱克 300382 -13.39%、巨轮智能 002031 跌停（成交 10.26 亿）、襄阳轴承 000678 触及跌停；新浪概念「机器人概念 -2.60%」「5G 概念 -4.05%」「华为海思 -4.53%」「苹果概念 -4.47%」「小米概念 -4.11%」，行业「电子器件 -3.19%」「机械行业 -3.00%」「飞机制造 -0.78%」；ETF —— 机器人ETF富国(159272) -3.02%、广发(159050) -3.07%、科创半导体设备ETF华泰柏瑞(588710) -5.24%、鹏华(589020) -4.79%、广发(560780) -4.75%、半导体ETF国联安(512480) -3.19%、芯片ETF(159995) -3.19%。<br>
+        <span class="dir-down">🔽 降 —— 退潮归因</span>：消息面 —— 12-21 美《2026年出口管制现代化法案》通过后压制未解，12-25 外交部表态「中方已敦促美方不得推动芯片法案落地生效，否则必将坚决反制」；叠加 NAND 闪存现货价格两周内下跌约 20%。资金面 —— 主力 TOP3 无一科技题材，机器人系资金一日撤离。技术面 —— 涨停池 24 只中机器人 / 减速器链仅东方嘉盛 002889（光刻机概念）1 只，<b>集群从 20 余股塌缩至 1 只</b>。
+      </div>
+      <p><b>核心个股池（规避清单）：</b>瑞芯微 603893（跌停，成交 54.36 亿）、珂玛科技 301611（-18.16%）、视涯科技 688781（-16.92%）、华是科技 301218（-13.98%）、巨轮智能 002031（跌停）、襄阳轴承 000678（触及跌停）、海能达 002583（跌停，成交 23.34 亿）</p>
+      <p style="color:#fbbf24">⚠️ 纪律提示：12-24 的加仓条件「机器人 ETF 连续 2 日红盘 + 涨停集群 ≥15 只」<b>仅 1 日即告失效</b>；12-24 明确「存量腾挪下的情绪回暖，不是增量入场」的判断被今日走势完全验证 —— 机器人链应按「一日游」处理，<b>清零机器人题材仓，不抄底</b>。</p>
+    </div>
+    <div class="mainline-card danger">
+      <div class="mainline-rank">主线 06 · 🔽 降（退潮 · AI 应用 / 传媒游戏 / 短剧）</div>
+      <div class="mainline-title">AI 应用最弱一档：德才股份 / 盈新发展触及跌停，传媒娱乐 -4.05%，次新股 -5.19%</div>
+      <div class="mainline-tag">退潮卡 · 无承接盘 · 题材泡沫出清</div>
+      <div class="timeline">
+        <div class="tl-head">📌 三段式时间脉络（D-2 → D-1 → 今日）</div>
+        <b>12-23（D-2 · ⚠️ 复盘文档缺失，转引自 12-24 复盘文档补记）</b>：科技方向延续弱势下探，AI 应用未形成领涨记录（细节按数据缺口说明为准）。<br>
+        <b>12-24（D-1）</b>：跟涨 —— AI 应用未进入当日领涨名单（当日主线为减速器 / 人形机器人 / 医疗服务 / 数据安全 / 汽车零部件），当日领跌为海南自贸区、乳业、旅游及酒店、白酒、油气开采及服务、猪肉（防御端退潮）—— <b>AI 应用在 D-1 尚未转弱，仍属被抽血的一侧</b>。<br>
+        <b>12-25（今日）</b>：<span class="dir-down">🔽 降 —— 跌停名单首位即为 AI 应用方向</span>：同花顺领跌名单首位即「<b>AI 视频、短剧游戏</b>」；德才股份 300866、盈新发展 000647 触及跌停，华是科技 301218 -13.98%、荣信文化 300231、线上线下 300959、华智数媒 300793 等跌超 10%；新浪行业「<b>传媒娱乐 -4.05%</b>」（领跌 中原传媒 000719）、「次新股 -5.19%」（领跌 尚水智能 301009）、「房地产 -3.61%」（领跌 *ST华幸）、「玻璃行业 -3.77%」（领跌 三峡新材 600293）、「印刷包装 -3.68%」（领跌 紫江企业 600210）、「塑料制品 -3.29%」。<br>
+        <span class="dir-down">🔽 降 —— 归因</span>：资金面 —— 全市场放量 292 亿但资金集中于红利权重与资源股，AI 应用无承接盘。技术面 —— 12-22「AI 安全一日游终结、高标团灭」的估值出清过程在今日扩散至 AI 应用端；叠加出口管制法案对算力硬件与传媒内容端的双重压制。
+      </div>
+      <p><b>核心个股池（规避清单）：</b>德才股份 300866（触及跌停）、盈新发展 000647（触及跌停）、华是科技 301218（-13.98%，成交 7.39 亿）、荣信文化 300231（跌超 10%）、线上线下 300959（跌超 10%）、华智数媒 300793（跌超 10%）、中原传媒 000719（传媒娱乐领跌）、尚水智能 301009（次新股领跌）</p>
+      <p style="color:#fbbf24">⚠️ 纪律提示：AI 应用与 AI 硬件今日形成「双杀」—— 12-24 报告「AI 安全一日游终结」的教训在 AI 视频 / 短剧上重演。<b>不参与任何 AI 应用题材的反弹</b>；传媒娱乐、次新、地产尾部分别对应 -4.05% / -5.19% / -3.61%，属情绪泡沫出清阶段。</p>
+    </div>
+  </div>
+  <div class="data-note">
+    🔬 <b>模块 ④ 宽度诊断：</b>今日涨停池 24 只分散在 <b>18 个行业</b>（软件开发 4、电池 3、造纸 2，其余 13 个行业各 1 只）—— <b>无 20 只级集群</b>，对比 12-24「机器人概念 33 股涨停、人形机器人 21 股涨停」的一主线两梯队，宽度已完全打散。因此本报告将今日定性为「<b>主线切换 + 宽度崩塌并存</b>」而非健康轮动：稀土永磁、固态电池、大金融、量子科技四条线各自成立但均未获得足够宽度确认。⚠️ <b>12-23（D-2）复盘文档缺失</b>，D-2 板块表现以证券时报 12-23 收评补记（转引自 12-24 复盘文档），未做推算。
+  </div>
+
+  <div class="section-title warn">🪜 五、涨停天梯榜</div>
+  <div class="ladder">
+    <div class="ladder-tag lv-4">
+      <span class="lv-num">4 连板</span>
+      <b>广东鸿图 002101</b>
+      <span class="ladder-note">（封单 2.19 亿，成交 1.56 亿，换手 2.21%，09:25 一字封板，0 炸板）—— 汽车零部件 / 机器人链，全场最高标。⚠️ 封单 2.19 亿与成交 1.56 亿之比达 1.4 倍，筹码几乎未换手，属「一字板锁死」形态 —— 「不接 2 板以上高标」纪律维持，不参与</span>
+    </div>
+    <div class="ladder-tag lv-3">
+      <span class="lv-num">3 连板 · 2 只</span>
+      <b>恒宝股份 002104</b>（成交 20.73 亿，封单 1.57 亿，换手 25.66%，炸 2 次）、<b>爱丽家居 603221</b>（成交 5.08 亿，封单 0.33 亿，换手 11.55%，炸 4 次）
+      <span class="ladder-note">与同花顺收评「涨停天梯榜」逐只一致。质量分化明显：恒宝成交 20.73 亿、换手 25.66%、炸 2 次 —— 承接充分但分歧大；爱丽家居封单仅 0.33 亿、炸 4 次（证券时报记「5 天 4 板」，实为 3 连板），接力质量弱 —— 两只均不参与</span>
+    </div>
+    <div class="ladder-tag lv-2">
+      <span class="lv-num">2 连板 · 4 只</span>
+      <b>大庆华科 000985</b>（成交 2.62 亿，封单 3.37 亿，炸 1 次）、<b>天融信 002212</b>（成交 9.37 亿，封单 2.65 亿，换手 9.48%，0 炸板）、<b>三峡新材 600293</b>（成交 3.35 亿，封单 0.47 亿）、<b>中化装备 600579</b>（成交 2.51 亿，封单 0.80 亿）
+      <span class="ladder-note">同花顺收评「涨停天梯榜」列 2 连板 4 只，与东财涨停池逐只一致。天融信是今日唯一「封单过亿 + 0 炸板 + 换手健康」的 2 板标的（封单 2.65 亿 > 成交 9.37 亿 的 28%），为量子科技主线接力核心 —— 但按纪律「不接 2 板以上高标」，仅列为观察标的</span>
+    </div>
+    <div class="ladder-tag lv-1">
+      <span class="lv-num">首板 · 17 只</span>
+      <b>东方嘉盛 002889</b>（成交 7.57 亿，封单 0.47 亿，炸 2 次）、<b>梅雁吉祥 600868</b>（成交 3.32 亿，封单 0.39 亿，炸 1 次）、<b>盛和资源 600392</b>（成交 14.95 亿，封单 1.70 亿，炸 2 次）、<b>华宏科技 002645</b>（成交 8.37 亿，封单 0.67 亿，炸 1 次）、<b>科恒股份 300340</b>（20cm，成交 3.35 亿，封单 0.17 亿，炸 2 次）、<b>龙蟠科技 603906</b>（成交 7.81 亿，封单 0.66 亿，炸 1 次）、<b>维科技术 600152</b>（成交 5.49 亿，封单 0.27 亿）、<b>金龙羽 002882</b>（成交 3.40 亿，封单 0.11 亿）、<b>启明星辰 002439</b>（成交 23.04 亿，封单 0.61 亿，炸 6 次）、<b>格尔软件 603232</b>（成交 16.59 亿，封单 1.06 亿，换手 30.74%）、<b>海量数据 603138</b>（成交 2.62 亿）、<b>榕基软件 002474</b>（成交 6.49 亿，炸 2 次）、<b>安妮股份 002235</b>（成交 6.11 亿，封单 0.82 亿）、<b>浙江东方 600120</b>（成交 10.19 亿，封单 0.55 亿，炸 2 次）、<b>五矿发展 600058</b>、<b>凯恩股份 002012</b>（成交 0.59 亿，封单 0.29 亿，0 炸板）、<b>海欣食品 002702</b>（成交 3.65 亿，封单 0.34 亿，炸 2 次）
+      <span class="ladder-note">结构特征：首板 17 只中<b>软件 4 只（启明星辰 / 格尔软件 / 海量数据 / 榕基软件）+ 电池 3 只（龙蟠科技 / 维科技术 / 科恒股份）</b>为两个最大簇；封单质量分化 —— 格尔软件 1.06 亿 / 启明星辰 0.61 亿（但炸 6 次）/ 榕基软件 0.51 亿 / 金龙羽仅 0.11 亿。量子科技 + 固态电池两条新主线在首板层各成簇，是今日唯一有「双簇」结构的梯队</span>
+    </div>
+    <div class="ladder-tag lv-dt">
+      <span class="lv-num">跌停 · 66 只</span>
+      <b>跌停池</b>
+      <span class="ladder-note">瑞芯微 603893（-10.00%，成交 54.36 亿）、常山北明 000158（-9.98%，成交 50.48 亿）、九安医疗 002432（-10.00%，成交 27.87 亿）、海能达 002583（-9.96%，成交 23.34 亿）、荣联科技 002642（-9.98%，成交 17.77 亿）、华东重机 002685、浙大网新 600797（成交 13.65 亿）、福莱新材 605488、九阳股份 002242、襄阳轴承 000678、证通电子 002197、巨轮智能 002031、顺灏股份 002565、首开股份 600376 等 —— <b>较 12-24 的 14 只放大 4.7 倍</b>；行业分布：汽车零部 8 只 / 房地产开发 6 只 / 专用设备 5 只 / IT 服务Ⅱ 4 只 / 装修装饰 3 只。<b>关键：浙大网新 600797（12-22 AI 安全跌停集群成员）与海能达 002583（12-22 报告主线成员）今日再度跌停 —— 12-22 崩塌的 AI 安全线与 12-24 爆发的机器人线在同一日被清算</b></span>
+    </div>
+  </div>
+  <div class="data-note">
+    📉 <b>跌停 66 只（12-24 为 14 只，放大 371%）：</b>且高成交额跌停集中于前期科技主线成员（瑞芯微 54.36 亿、常山北明 50.48 亿、海能达 23.34 亿、浙大网新 13.65 亿）—— 属<b>高位科技筹码的集中踩踏</b>，非随机尾部风险。<br>
+    💥 <b>炸板 15 只 · 封板率 61.5%：</b>封板率 = 24 ÷ (24 + 15) = 61.5%（12-24 为 74.1%），<b>跌破 70% 纪律线 8.6 个百分点</b>。炸板样本含三川智慧 300066（+15.02%）、麦克奥迪 300341（+12.39%）、联域股份 001326（+9.74%）、英洛华 000795（+8.00%）、上海亚虹 603159（+7.57%）、峨眉山A 000888（+7.42%）、秦川机床 000837（+6.92%）—— <b>7 只炸板股收红且集中在机器人 / 减速器 / 设备链</b>，印证主线退潮。<br>
+    📈 <b>晋级率 11.1%：</b>今日 2 板及以上 7 只（4 板 1 + 3 板 2 + 2 板 4）÷ 昨日涨停池 63 只 = 11.1%（12-24 为 25.0%），<b>较昨日再腰斩</b> —— 高度与接力同时塌缩。
+  </div>
+
+  <div class="section-title info">📈 六、ETF 涨跌榜</div>
+  <div class="etf-table">
+    <div class="etf-row header">
+      <div>排名</div><div>ETF</div><div>涨跌幅</div><div>类型</div><div>解读</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank up">1</div>
+      <div class="etf-name">标普500ETF 国泰（159612）</div>
+      <div class="etf-val up">+1.68%</div>
+      <div>海外宽基</div>
+      <div class="etf-comment">同花顺《ETF收评》与新浪行情逐只复核一致 —— 涨幅第一；对应 12-25 隔夜「美股三大指数集体收涨、纳斯达克中国金龙指数涨超 3%」，属<b>外溢避险配置</b>而非 A 股主线信号</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank up">2</div>
+      <div class="etf-name">标普油气ETF 富国（513350）</div>
+      <div class="etf-val up">+1.64%</div>
+      <div>海外行业</div>
+      <div class="etf-comment">东财 + 同花顺 + 新浪三源一致（成交 4.01 亿，为榜单中成交最活跃的涨方）—— 12-25 期货收评显示「低硫燃油、碳酸锂重挫逾 5%，合成橡胶逆势涨 4%」，油气强于油品，商品内部结构分化</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank up">3</div>
+      <div class="etf-name">金融地产ETF（159933）</div>
+      <div class="etf-val up">+1.58%</div>
+      <div>金融地产</div>
+      <div class="etf-comment">同花顺《ETF收评》与新浪行情一致（新浪行情库该代码名称为「金地ETF」，为同一标的更名）—— 与大金融主线同向确认；但<b style="color:#fbbf24">今日成交额仅 599 万元，流动性极低</b>，价格信号参考价值有限，不作为加仓依据</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">4</div>
+      <div class="etf-name">科创半导体设备ETF 华泰柏瑞（588710）</div>
+      <div class="etf-val down">-5.24%</div>
+      <div>科创行业</div>
+      <div class="etf-comment">同花顺《ETF收评》与新浪行情逐只复核一致 —— <b>ETF 端跌幅第一</b>，成交 21.63 亿为榜单最活跃；出口管制法案压制 + NAND 现货两周跌约 20% 的直接体现</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">5</div>
+      <div class="etf-name">科创半导体设备ETF 鹏华（589020）</div>
+      <div class="etf-val down">-4.79%</div>
+      <div>科创行业</div>
+      <div class="etf-comment">与 NO.4 同指同向（-5.24% / -4.79%），双只同现跌幅榜前二 —— 半导体设备是今日 ETF 端最确定的空头方向</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">6</div>
+      <div class="etf-name">半导体设备ETF 广发（560780）</div>
+      <div class="etf-val down">-4.75%</div>
+      <div>行业主题</div>
+      <div class="etf-comment">第三只半导体设备 ETF 同列跌幅前三，三只区间 -4.75%~-5.24% 高度一致 —— 板块性而非单券性下跌</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">7</div>
+      <div class="etf-name">机器人ETF 富国（159272）</div>
+      <div class="etf-val down">-3.02%</div>
+      <div>行业主题</div>
+      <div class="etf-comment">⚠️ <b>12-24 的机器人主线在 ETF 端完整退潮</b>（当日 +6.44%）—— 同代码正负反转，是今日最重要的 ETF 端信号；广发(159050) 同步 -3.07%，两只机器人 ETF 同列跌幅前列，无背离</div>
+    </div>
+    <div class="etf-row">
+      <div class="etf-rank down">8</div>
+      <div class="etf-name">芯片ETF（159995）· 沪深300ETF 华泰柏瑞（510300）</div>
+      <div class="etf-val down">-3.19% / -0.70%</div>
+      <div>行业 / 宽基</div>
+      <div class="etf-comment">芯片ETF（159995 -3.19%）、芯片ETF 国泰(512760) -2.97%、半导体ETF 国联安(512480) -3.19% 同向；沪深300ETF 仅 -0.70%（成交 37.44 亿）—— <b>大盘宽基明显强于行业主题</b>，与红利权重护盘、成长杀跌的结构一致</div>
+    </div>
+  </div>
+  <div class="data-note">
+    📊 <b>ETF 端结论：无背离，方向清晰。</b>涨方 3 只全部是海外 / 金融地产类（红利属性），跌方 8 只全部是半导体 / 芯片 / 机器人类（科技成长属性）—— 与个股端「银行保险领涨、算力机器人杀跌」完全同向，无任何 ETF 与个股背离信号。今日 ETF 两市成交 4,220.66 亿，较昨日收盘缩量 143.19 亿 —— <b>股票端放量下跌、ETF 端缩量</b>，说明 ETF 资金也在撤出而非抄底。
+  </div>
+
+  <div class="section-title">📰 七、重要新闻与板块催化</div>
+  <div class="fin-table">
+    <div class="fin-row">
+      <div>🇨🇳 高盛上调 2027 年全球氧化镨钕供应缺口预测：2,400 吨 → 6,900 吨</div>
+      <div>瓶颈判断在冶炼分离环节 · 同比上调近 2 倍</div>
+      <div class="fin-val up">🟢 催化稀土永磁：盛和资源 600392 涨停（成交 14.95 亿，封单 1.70 亿）、华宏科技 002645 涨停、科恒股份 300340 20cm 涨停、英洛华 000795 盘中涨停</div>
+    </div>
+    <div class="fin-row">
+      <div>🇨🇳 工信部 12-23 印发《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》+ SMM 氧化镨钕现货两连涨</div>
+      <div>自公布之日起施行 · 12/21、12/22 均价连续两日上涨，12/22 较前一交易日 +0.34%，持货商报价跟涨至高位</div>
+      <div class="fin-val up">🟢 政策 + 价格双确认：稀土成为今日唯一形成涨停集群的方向，且具备「反内卷 + 战略筹码」叙事</div>
+    </div>
+    <div class="fin-row">
+      <div>🇯🇵 丰田：全固态电池研发已进入生产准备及产线工艺建设阶段</div>
+      <div>目标 2027-2028 年推向市场 · EVTank 测算 2030 年出货 614.1GWh、占动力电池近 30%、规模超 2,500 亿元</div>
+      <div class="fin-val up">🟢 催化固态电池 / 电池：龙蟠科技 603906 涨停（成交 7.81 亿）、科恒股份 300340 20cm、维科技术 600152 涨停、金龙羽 002882 涨停、宏工科技 301662 +10.76%</div>
+    </div>
+    <div class="fin-row">
+      <div>🇺🇸 美《2026年出口管制现代化法案》持续发酵 · 外交部：中方已敦促美方不得推动芯片法案落地生效，否则必将坚决反制</div>
+      <div>12-21 美国会通过 · 12-25 外交部表态 · 细则落地进展未检索到（数据缺口）</div>
+      <div class="fin-val down">🔴 压制海外算力链：科创半导体设备 ETF 三只 -4.75%~-5.24%、瑞芯微 603893 触及跌停（成交 54.36 亿）、珂玛科技 301611 -18.16%、机器人 ETF 双只 -3%</div>
+    </div>
+    <div class="fin-row">
+      <div>🇨🇳 央行行长潘功胜与证监会主席吴清会谈（12-24）：讨论进一步优化中央汇金公司类「平准基金」功能</div>
+      <div>稳市机制讨论 · 另有「两大交易所将研究推出 REITs ETF 产品」</div>
+      <div class="fin-val up">🟢 支撑大金融 / 高股息：银行 38 只涨 31 跌 5（成交 266 亿）、证券 33 只涨 23 跌 5；中信银行 601998 等 5 股创历史新高</div>
+    </div>
+    <div class="fin-row">
+      <div>🌐 隔夜外围不构成压制：美股三大指数集体收涨 · 纳斯达克中国金龙指数涨超 3%</div>
+      <div>离岸人民币夜盘收 6.6809（+282 点）· 纳斯达克中国金龙指数初步收涨 2%</div>
+      <div class="fin-val info">🔵 外围为顺风而非逆风 —— 今日 A 股下跌<b>属内生资金结构问题</b>（红利与资源吸走资金、科技端被抽血），不可归因于外部冲击</div>
+    </div>
+    <div class="fin-row">
+      <div>⚠️ NAND 闪存现货价格两周内下跌约 20%（12-25 11:05 快讯）</div>
+      <div>存储现货价格快速回落 · 与半导体设备 ETF -4.75%~-5.24% 同向</div>
+      <div class="fin-val warn">🟡 存储链基本面走弱信号 —— 与「出口管制压制」叠加，构成半导体设备的双杀逻辑，进一步强化科技端规避判断</div>
+    </div>
+    <div class="fin-row">
+      <div>📊 平安证券：银行板块近 12 个月平均股息率 4.35%，低估值高股息国有大行仍值得关注</div>
+      <div>低利率环境延续 · 股息配置价值延续</div>
+      <div class="fin-val info">🔵 为今日红利主线的估值锚 —— 但请注意：<b>红利走强的真实原因是资金无处可去（上涨占比仅 13.1%），而非红利资产自身重估</b></div>
+    </div>
+  </div>
+
+  <div class="section-title">📌 八、盘面核心结论</div>
+  <div class="conclusion ok">
+    <div class="conclusion-title">✅ 结论 1：主线第 43 次横向切换 —— 「稀土永磁 + 固态电池 + 大金融红利 + 量子科技」四条窄线接棒「人形机器人」，但涨停 24 只分散在 18 个行业、无 20 只级集群</div>
+    <div class="conclusion-item"><span class="num">1</span><p><b>新主线构成：</b>① 稀土永磁（盛和资源 / 华宏科技 / 科恒股份 20cm / 英洛华 / 中国稀土 / 五矿发展）—— 高盛缺口预测上调至 6,900 吨 + 工信部裁量权基准表 + SMM 现货两连涨；② 固态电池（龙蟠科技 / 科恒股份 / 维科技术 / 金龙羽 / 宏工科技）—— 丰田进入生产准备阶段；③ 大金融（招商港口 / 青岛港 / 瀚蓝环境 / 华新建材 / 中信银行 5 股创历史新高）—— 央行证监会会谈 + 4.35% 股息率；④ 量子科技（恒宝股份 3 连板 / 天融信 2 连板 / 格尔软件 / 启明星辰 / 海量数据 / 榕基软件）—— 科技内部高低切。</p></div>
+    <div class="conclusion-item"><span class="num">2</span><p><b>资金印证：</b>主力净流入 TOP3 全部为权重 / 低估值口径（证金持股 +20.88 亿 / 22 股上涨、中特估100 +18.2 亿 / 54 股上涨、跨境支付 CIPS +8.98 亿 / 2 股涨停 29 股上涨），合计 +48.06 亿，较 12-24 机器人系合计 +295.12 亿骤降 84% —— <b>资金从「题材进攻」切换为「权重防守」，是方向性而非量级性变化</b>。</p></div>
+    <div class="conclusion-item"><span class="num">3</span><p><b>ETF 印证：</b>机器人ETF富国(159272) 由 +6.44% 转为 -3.02%、广发(159050) -3.07%，个股与 ETF 无背离；半导体设备 ETF 三只 -4.75%~-5.24% 同列跌幅前三 —— <b>12-24 的机器人主线在 24 小时内完整退潮</b>。</p></div>
+    <div class="conclusion-item"><span class="num">4</span><p><b>梯队印证：</b>东财涨停池 24 只中软件 4 + 电池 3 为两个最大簇；量子科技「3 板 1 + 2 板 2 + 首板 4」是今日唯一梯队完整的题材 —— 这是唯一具备连续性的进攻方向。</p></div>
+  </div>
+  <div class="conclusion danger">
+    <div class="conclusion-title">🔴 结论 2：风险信号 —— 广度崩塌至 13.1%、跌停放大 4.7 倍至 66 只、放量下跌、封板率跌破 70% 纪律线，四指标全面差于 12-24</div>
+    <div class="conclusion-item"><span class="num">1</span><p><b>广度：</b>上涨 734 / 下跌 4,788 / 平盘 62，上涨占比自 52.6% 崩塌至 13.1%（逼近 12-22 崩塌日的 20.0%），同花顺「超 4,700 只个股下跌」与证券时报午评「超 4,600 只个股下跌」双源一致。</p></div>
+    <div class="conclusion-item"><span class="num">2</span><p><b>量价背离：</b>三市成交 12,350 亿较上日<b>放量 292 亿</b>却是下跌 —— 与 12-24「缩量 1,132 亿却收红」完全相反，两日合计 24,408 亿属高位放量出货形态；同时 ETF 两市成交缩量 143.19 亿，<b>股票端放量、ETF 端缩量 = 增量资金未入场而存量在出逃</b>。</p></div>
+    <div class="conclusion-item"><span class="num">3</span><p><b>情绪三指标：</b>涨停 24（12-24 为 63）/ 跌停 66（14）/ 炸板 15（22）；封板率 61.5%（74.1%，跌破 70% 纪律线 8.6pct）；晋级率 11.1%（25.0%，再腰斩）；上涨占比 13.1%（52.6%）—— <b>四指标同时低于 12-24，且全部低于 12-22 崩塌日对应值，是本轮调整以来最差的一天</b>。</p></div>
+    <div class="conclusion-item"><span class="num">4</span><p><b>关键位失守：</b>沪指 3,557.74 创 12-23 以来新低，连续第三日收于 11-30 大阳线开盘价 3,600.54 下方；深成指与创业板指<b>收在全天最低点</b>，尾盘无护盘迹象；科创50 最低 1,219.84 已跌穿 12-24 支撑区；北证50 -3.47% 为五指数最弱。</p></div>
+    <div class="conclusion-item"><span class="num">5</span><p><b>踩踏集中于前期主线：</b>跌停 66 只中高成交额者瑞芯微 603893（54.36 亿）、常山北明 000158（50.48 亿）、九安医疗 002432（27.87 亿）、海能达 002583（23.34 亿）、浙大网新 600797（13.65 亿）—— <b>12-22 崩塌的 AI 安全线与 12-24 爆发的机器人线在同一日被清算</b>，属高位科技筹码集中踩踏而非随机尾部风险。</p></div>
+  </div>
+  <div class="conclusion info">
+    <div class="conclusion-title">🔵 结论 3：中期支撑仍在 —— 稳市机制讨论 + 出口管制反制博弈未落地 + 红利股息率 4.35% + 外围顺风，但均为「底线支撑」而非「上行驱动」</div>
+    <div class="conclusion-item"><span class="num">1</span><p><b>政策底：</b>12-24 央行行长潘功胜与证监会主席吴清会谈讨论优化中央汇金公司类「平准基金」功能 —— 稳市工具箱仍在，解释了今日权重与红利同步走强。</p></div>
+    <div class="conclusion-item"><span class="num">2</span><p><b>外部博弈未落地：</b>美《2026年出口管制现代化法案》细则与中方反制均无落地公告（数据缺口），双方仍在博弈期 —— 这意味着<b>科技端估值压制未解除但也未二次恶化</b>，是「压制非崩塌」的状态。</p></div>
+    <div class="conclusion-item"><span class="num">3</span><p><b>红利价值锚：</b>平安证券指银行板块近 12 个月平均股息率 4.35%，低利率环境下股息配置价值延续 —— 红利底仓的持有逻辑未被破坏。</p></div>
+    <div class="conclusion-item"><span class="num">4</span><p><b>外围顺风：</b>美股三大指数集体收涨、纳斯达克中国金龙指数涨超 3%、离岸人民币 6.6809 —— 今日 A 股下跌属内生资金结构问题，<b>不可归因于外部冲击</b>，这意味着若科技端企稳，反弹弹性会更快。</p></div>
+  </div>
+
+  <div class="section-title warn">🏦 九、机构观点与分歧</div>
+  <div class="conflict-grid">
+    <div class="view-a">
+      <div class="view-title">🌿 多方阵营：稀土供给缺口是硬逻辑，红利股息率提供确定性底仓（高盛 · 国信证券 · 平安证券）</div>
+      <p><b>高盛（12-25 同花顺收评引述）：</b>在研报中将 2027 年全球氧化镨钕供应缺口预测从此前的约 2,400 吨上调至 <b>6,900 吨</b>，并预计瓶颈主要在冶炼分离环节 —— 直接支撑今日稀土永磁成为唯一形成集群的方向。</p>
+      <p><b>国信证券（12-25 同花顺《ETF收评》引述）：</b>出口管制后供需错配导致海外中重稀土价格持续抬升；假设后续海外客户补库带动磁材出货量上涨，国内镝铽等金属采购需求有望增加，<b>海内外价差有望修复</b> —— 与高盛形成「量（缺口）+ 价（价差）」双重印证。</p>
+      <p><b>平安证券（12-25 同花顺收评引述）：</b>在低利率环境延续背景下，银行板块的股息配置价值延续，<b>板块近 12 个月平均股息率为 4.35%</b>，低估值、高股息兼具的国有大行仍值得关注 —— 为今日大金融主线提供估值锚（新浪全样本：银行 38 只涨 31 跌 5、成交 266 亿）。</p>
+      <div class="verdict">多方核心逻辑：稀土是「供给硬约束 + 出口管制催化 + 战略筹码属性」的独立于科技景气度的主线，红利是低利率下的确定性底仓 —— 两条线均不依赖 A 股情绪修复。</div>
+    </div>
+    <div class="view-b">
+      <div class="view-title">🌧️ 空方 / 谨慎阵营：广度崩塌 + 高位科技集中踩踏，红利走强实为「无处可去」（海通 / 国盛 / 星图金融研究院 · 12-22 报告延续口径）</div>
+      <p><b>12-22 报告延续引述（星图金融研究院口径）：</b>有效跌破 3,600 则回撤风险指向 3,455 —— 沪指 12-23 收 3,578.63、12-24 收 3,583.72、今日收 <b>3,557.74</b>，<b>连续第三日处于 3,600.54 下方且创 12-23 以来新低</b>，攻防战已明确失守。</p>
+      <p><b>12-22 报告延续引述（海通 / 国盛口径）：</b>市场破局需要新的线索，维持低仓位等待政策与业绩进一步验证 —— 今日上涨占比 13.1%、跌停 66 只、放量下跌 292 亿，<b>量能与情绪均未提供「破局」证据，反而提供「踩踏」证据</b>。</p>
+      <p><b>外部变量（12-25 外交部表态）：</b>中方已敦促美方不得推动芯片法案落地生效，否则必将坚决反制 —— 双方仍在博弈，但<b>细则未落地即压制未解除</b>，同时 NAND 现货两周跌约 20%，科技端基本面与政策面同向承压。</p>
+      <div class="verdict">谨慎核心逻辑：<b>红利走强 ≠ 红利重估</b> —— 在上涨占比仅 13.1% 的环境下，权重与红利同步收红说明的是「资金无处可去」；一旦科技端企稳，红利将被反向抽血。因此红利只作底仓持有，不作加仓方向。</div>
+    </div>
+  </div>
+  <div class="data-note">
+    🧭 <b>本文最终倾向：偏防御 + 结构性 —— 认可「稀土永磁」与「量子科技」两条独立于科技景气度的主线，但<b>不因红利走强而加仓红利</b>；总仓位维持三成（按 12-22 风控纪律延续），既不恐慌减仓也不抄底</b><br>
+    1 <b>倾向理由：</b>① <b>不恐慌减仓</b> —— 三条支撑仍在：① 央行证监会会谈的稳市机制讨论；② 出口管制细则与中方反制均未落地（压制非崩塌）；③ 外围顺风（美股收涨、金龙指数 +3%）。② <b>不抄底</b> —— 四项恶化同时出现：广度 13.1%、跌停 66 只（+371%）、放量下跌 292 亿、封板率 61.5% 破线；且 12-24 机器人主线一日退潮已证明本轮「一日游」属性。③ <b>方向性切换值得跟随</b>：主力 TOP3 全部权重化（合计 +48.06 亿，较 12-24 骤降 84%）是资金结构的明确转向信号。<br>
+    2 <b>操作建议：</b>① 总仓位维持三成（结构：稀土永磁题材仓 4%-6% + 固态电池 3%-4% + 量子科技观察仓 ≤2% + 红利底仓 4%-5% + 现金及未动用额度 ≥30%）；② <b>清零机器人 / AI 硬件题材仓</b>（含减速器、CPO、半导体设备），不参与任何反弹；③ 清零 AI 应用题材（AI 视频 / 短剧 / 传媒），不参与；④ 红利底仓保留不加（按 12-22 纪律已减半），仅当「沪指收复 3,600.54 + 成交重回 1.3 万亿上方」同时满足才回补；⑤ <b>加仓触发条件（三者同时满足）</b>：沪指收复 3,600.54 + 成交回 1.3 万亿上方并连续 2 日 + 下跌家数收敛至 3,000 只以内（上涨占比回到 40% 以上）；⑥ <b>减仓触发条件</b>：沪指有效跌破 3,455（星图口径）或跌停池突破 100 只 → 总仓位降至二成以下。<br>
+    3 <b>保留意见：</b>今日四个新方向的宽度都不足（涨停 24 只分散在 18 个行业），稀土与固态电池的板块级指数仍收跌（有色金属 -0.85%、固态电池 -0.50%），<b>若下周无法升级为板块级行情，则应按「个股脉冲」处理并快速了结</b>。同时 12-23（D-2）复盘文档缺失、D-2 板块表现系补记来源，该段脉络未做推算，模块 ④ 的连续性判断存在客观缺口。
+  </div>
+
+  <div class="section-title info">🔭 十、后续展望与交易策略</div>
+  <div class="signal-grid">
+    <div class="signal-card danger">
+      <div class="signal-name">📉 展望：3,600 攻防战明确失守，3,557.74 创 12-23 以来新低，下周看 3,455 是否被激活</div>
+      <p>沪指连续第三日收于 3,600.54 下方并创 12-23 以来新低，深成指与创业板指收在全天最低点，科创50 最低 1,219.84 跌穿 12-24 支撑区 —— <b>「3,600 攻防战」已从「未决」变为「已失守」</b>，下一观察位为星图金融研究院口径的 <b>3,455</b>（有效跌破 3,600 后的回撤目标）。结构上由 12-24 的「机器人爆发 + 防御退潮」切换为「红利 / 资源承接 + 科技出清」。关键时点：<b>2026-12-28（周一）下一交易日</b> → <b>12-31 中国 12 月 PMI</b>（6 个自然日）→ <b>2027-01-01 津巴布韦锂精矿出口禁令生效</b> → 2027-01 上旬券商春季行情窗口 → 2027-01 FOMC 议息；<b>2026-12-31 为 2026 年最后一个交易日</b>；美出口管制细则 / 中方反制落地（未检索到，缺口）。</p>
+      <p><b>12-24 关键时点逐条复核：</b>① 沪指收复 3,600.54 —— <b>未兑现</b>（3,557.74，第三日低于其下，且创 12-23 以来新低）；② 成交重返 1.3 万亿上方并连续 2 日 —— <b>未兑现</b>（今日 12,350 亿，仍差 150 亿，且方向为放量下跌）；③ 机器人 ETF 连续 2 日红盘 —— <b>明确证伪</b>（159272 -3.02%、159050 -3.07%，第 1 日即翻绿）；④ 机器人涨停集群 ≥15 只 —— <b>证伪</b>（机器人链今日涨停仅东方嘉盛 1 只）；⑤ 12-31 PMI —— 临近（6 个自然日）；⑥ 锂精矿禁令 / FOMC —— 未到。</p>
+    </div>
+    <div class="signal-card danger">
+      <div class="signal-name">🥶 情绪：四指标同时恶化，跌停 66 只放大 4.7 倍且集中于前期科技主线</div>
+      <p>涨停 24 / 跌停 66 / 炸板 15：封板率 61.5% 跌破 70% 纪律线、晋级率 11.1% 较昨日再腰斩、上涨占比 13.1% 逼近 12-22 崩塌日 —— <b>情绪处于本轮最差位置</b>。更需警惕的是跌停结构：瑞芯微（54.36 亿）、常山北明（50.48 亿）、九安医疗（27.87 亿）、海能达（23.34 亿）、浙大网新（13.65 亿）<b>全部为前期科技主线成员且成交巨大</b> —— 12-22 崩塌的 AI 安全线与 12-24 爆发的机器人线在同一日被清算，<b>说明两波题材的接力盘已连续两日被消灭</b>。炸板 15 只中 7 只收红且集中于机器人 / 减速器 / 设备链，是主线退潮的直接读数。</p>
+    </div>
+    <div class="signal-card info">
+      <div class="signal-name">💰 资金：TOP3 全部权重化，合计 +48.06 亿仅为 12-24 的 16%</div>
+      <p>主力净流入 TOP3：证金持股 +20.88 亿（22 股上涨）、同花顺中特估100 +18.2 亿（54 股上涨）、跨境支付 CIPS +8.98 亿（2 股涨停、29 股上涨），合计 +48.06 亿 —— <b>较 12-24 机器人系 +295.12 亿骤降 84%，且三席位全部是权重 / 低估值口径</b>，是资金从「进攻题材」切换为「防守权重」的明确信号。ETF 端同步佐证：股票端放量 292 亿、ETF 端缩量 143.19 亿，<b>增量资金未入场，存量在结构内搬家</b>。全市场成交 12,350 亿仍差 150 亿未达 1.3 万亿，12-22 设立的加仓条件①连续两日未达成。</p>
+    </div>
+  </div>
+  <div class="strategy-grid">
+    <div class="strategy-card ok">
+      <div class="strategy-name">🟢 主攻方向 · 稀土永磁 + 固态电池（题材仓合计 7%-10%）</div>
+      <ul class="strategy-list">
+        <li><b>稀土永磁（4%-6%）：</b>只做首板低位且封单质量达标（封单 ≥1 亿且炸板 ≤2 次）的标的 —— 盛和资源 600392（封单 1.70 亿、成交 14.95 亿）、华宏科技 002645（封单 0.67 亿）、科恒股份 300340（20cm，封单 0.17 亿，不追）；英洛华 000795、中国稀土 000831 已炸板，<b>不参与</b>；五矿发展 600058 封单质量待验</li>
+        <li><b>固态电池 / 电池（3%-4%）：</b>龙蟠科技 603906（封单 0.66 亿、炸 1 次）、维科技术 600152（封单 0.27 亿、0 炸板）为优选；金龙羽 002882 封单仅 0.11 亿，不参与；科恒股份 300340 20cm 不追</li>
+        <li><b>确认条件（升仓至上限）：</b>「下周稀土永磁概念 ≥5 只涨停 + 氧化镨钕现货连续第 3 日上涨 + 稀有金属 ETF(512400) 转红」三者同时满足 → 稀土仓升至 6%；「电池 ETF(159755) 转红 + 固态电池概念连续 2 日 ≥3 只涨停」→ 电池仓升至 4%</li>
+        <li><b>降级条件：</b>若下周两条线均未升级为板块级（有色金属 / 固态电池指数仍收跌、涨停数回落至 ≤2 只），则按「个股脉冲」处理，<b>快速了结不留仓</b></li>
+      </ul>
+    </div>
+    <div class="strategy-card warn">
+      <div class="strategy-name">🟡 防守 / 高低切方向（合计 ≤6%）</div>
+      <ul class="strategy-list">
+        <li><b>量子科技 / 网络安全（观察仓 ≤2%）：</b>恒宝股份 002104（3 板，换手 25.66%、炸 2 次）、天融信 002212（2 板，封单 2.65 亿、0 炸板，<b>仅列观察</b>）、格尔软件 603232（换手 30.74%）、启明星辰 002439（炸 6 次）—— 按「不接 2 板以上高标」纪律只观察不追；确认条件「恒宝晋级 4 板 + 启明星辰不炸板 + 信息安全指数连续 2 日红盘」</li>
+        <li><b>红利 / 大金融底仓（4%-5%，按 12-22 纪律已减半基础上保留）：</b>中信银行 601998、招商港口 601022、青岛港 601298、瀚蓝环境 600323、华新建材 600801（5 只今日创历史新高）；<b>今日不作为加仓方向</b> —— 上涨占比 13.1% 下的红利走强是「资金无处可去」，科技端一旦企稳将被反向抽血</li>
+        <li><b>回补条件：</b>「沪指收复 3,600.54 + 成交重回 1.3 万亿上方」二者同时满足才回补红利仓至 12-22 水平；单一红利走强不构成加仓理由</li>
+        <li><b>跨境支付（CIPS）工具仓（≤1%）：</b>主力 TOP3 中唯一兼具净流入与题材属性的落点（+8.98 亿、2 股涨停），但与红利 / 券商高度重叠，按红利底仓合并管理</li>
+      </ul>
+    </div>
+    <div class="strategy-card danger">
+      <div class="strategy-name">🔴 风险规避（强制红线 · 五条）</div>
+      <ul class="strategy-list">
+        <li><b>① AI 硬件 / 算力（清零）：</b>减速器、CPO、半导体设备、人形机器人 —— 瑞芯微 603893 触及跌停（成交 54.36 亿）、巨轮智能 002031 跌停、襄阳轴承 000678 触及跌停、珂玛科技 301611 -18.16%、视涯科技 688781 -16.92%、华是科技 301218 -13.98%；机器人ETF(159272) -3.02%、(159050) -3.07%；半导体设备 ETF 三只 -4.75%~-5.24% —— <b>12-24 的机器人主线一日退潮已验证「一日游」属性，清零不抄底</b></li>
+        <li><b>② AI 应用 / 传媒游戏（清零）：</b>AI 视频、短剧游戏 —— 德才股份 300866、盈新发展 000647 触及跌停，荣信文化 300231 / 线上线下 300959 / 华智数媒 300793 跌超 10%，传媒娱乐 -4.05%、次新股 -5.19%</li>
+        <li><b>③ 高位股与炸板股（一律不参与）：</b>广东鸿图 002101（4 连板，一字板、封单 2.19 亿、成交仅 1.56 亿）、恒宝股份 002104（3 板，换手 25.66%）、爱丽家居 603221（3 板，封单 0.33 亿、炸 4 次）、天融信 002212（2 板）—— 「不接 2 板以上高标」纪律维持；炸板 15 只中秦川机床 000837、三川智慧 300066、麦克奥迪 300341 等收红者同样不参与</li>
+        <li><b>④ 跌停尾部（清零）：</b>今日跌停 66 只中汽车零部 8 只 / 房地产开发 6 只 / 专用设备 5 只 / IT 服务Ⅱ 4 只 / 装修装饰 3 只，含九阳股份 002242、证通电子 002197、顺灏股份 002565、首开股份 600376、巨轮智能 002031 等</li>
+        <li><b>⑤ 低流动性 ETF（规避）：</b>金融地产ETF(159933) +1.58% 但今日成交额仅 599 万元 —— 涨幅虽高但流动性极低，价格信号不可作为加仓依据</li>
+      </ul>
+    </div>
+    <div class="strategy-card info">
+      <div class="strategy-name">🧭 核心交易策略 · 总仓位维持「三成」（按 12-22 风控纪律延续，不加不减）</div>
+      <ul class="strategy-list">
+        <li><b>总仓位：三成</b> —— 维持依据：① 不恐慌减仓（稳市机制讨论 + 出口管制细则未落地 + 外围顺风三条支撑仍在）；② 不抄底（广度 13.1%、跌停 66 只放量下跌 292 亿、封板率 61.5% 破线、晋级率 11.1% 再腰斩）；③ 方向性切换明确（主力 TOP3 全部权重化，合计仅为 12-24 的 16%）。结构：稀土永磁 4%-6% + 固态电池 3%-4% + 量子科技观察仓 ≤2% + 跨境支付 ≤1% + 红利底仓 4%-5% + 现金及未动用额度 ≥30%</li>
+        <li><b>加仓触发条件（三者同时满足）：</b>① 沪指收复 3,600.54；② 三市成交重回 1.3 万亿上方并连续 2 日（今日 12,350 亿，仍差 150 亿）；③ 下跌家数收敛至 3,000 只以内（上涨占比回到 40% 以上）→ 总仓位升至四成，其中新增仓位全部给稀土永磁（产业逻辑最独立）</li>
+        <li><b>减仓触发条件（任一即触发）：</b>① 沪指有效跌破 3,455（星图口径）；② 跌停池突破 100 只（今日 66 只）；③ 封板率连续 2 日低于 60% → 总仓位降至二成以下，现金优先</li>
+        <li><b>纪律留痕：</b>机器人 / 减速器 / CPO / 半导体设备题材仓 <b>今日全部清零</b>；AI 应用题材清零；锂矿继续清零（2027-01-01 锂精矿出口禁令生效前不博弈）</li>
+        <li><b>下周必看三件事（2026-12-28 起）：</b>① 稀土永磁能否升级为板块级行情（有色金属行业指数能否转红）；② 跌停家数能否从 66 只快速收敛（这是判断踩踏是否出清的第一读数）；③ 沪指 3,555.59 今日最低点与 3,600.54 的距离 —— 若下周继续下探，则 3,455 警戒位进入倒计时</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">📚 数据来源清单（可追溯）</div>
+  <div class="data-note">
+    ① 同花顺《A股收评》—— <a href="https://news.10jqka.com.cn/20261225/c683275729.shtml" target="_blank" rel="noopener">news.10jqka.com.cn/20261225/c683275729.shtml</a>（2026-12-25 15:01 发布）—— 五大指数涨跌幅、成交额 12,350 亿（放量 292 亿）、超 4,700 只个股下跌、领涨领跌板块、涨停天梯榜、主力资金 TOP3、热点概览（稀土永磁 / 电池 / 银行）<br>
+    ② 同花顺《ETF收评》—— <a href="https://news.10jqka.com.cn/20261225/c683275727.shtml" target="_blank" rel="noopener">news.10jqka.com.cn/20261225/c683275727.shtml</a>（2026-12-25 15:01 发布）—— ETF 涨跌榜 6 只（159612 +1.68% / 513350 +1.64% / 159933 +1.58% / 588710 -5.24% / 589020 -4.79% / 560780 -4.75%）、稀土管理条例裁量权基准表（工信部 12-23 印发）、国信证券稀土价差修复观点、OpenAI GPT-6.3 Astra 机器人评测（67.8%）<br>
+    ③ 同花顺快讯 JSON 接口 —— <a href="https://news.10jqka.com.cn/tapp/news/push/stock/" target="_blank" rel="noopener">news.10jqka.com.cn/tapp/news/push/stock/</a> —— ETF 两市成交额 4,220.66 亿（缩量 143.19 亿）、沪深京三市成交额分时口径（14:55 超 1.2 万亿、较上日此时放量 308 亿）、NAND 闪存现货两周跌约 20%（11:05）、减速器概念盘初下挫（09:37）、稀土永磁板块盘初拉升（09:31）、11:31 午评（科创50 半日跌超 2.5%）、13:51 超 4,800 只个股下跌、15:18 外交部芯片法案表态<br>
+    ④ 新浪财经行情接口 —— <a href="https://hq.sinajs.cn" target="_blank" rel="noopener">hq.sinajs.cn</a> · <a href="https://vip.stock.finance.sina.com.cn" target="_blank" rel="noopener">vip.stock.finance.sina.com.cn</a> —— 五大指数点位与涨跌幅（独立第二源）、ETF 逐只行情复核、<b>全市场 5,584 只 A 股逐只统计（上涨 734 / 下跌 4,788 / 平盘 62；成交额加总 12,346 亿）</b>、新浪行业与概念接口涨跌幅（金融行业 +0.74%、海上丝路 +2.29%、信息安全 +2.00%、电子器件 -3.19%、传媒娱乐 -4.05%、机器人概念 -2.60% 等）<br>
+    ⑤ 腾讯财经行情接口 —— <a href="https://qt.gtimg.cn" target="_blank" rel="noopener">qt.gtimg.cn</a> —— 五大指数高低点与振幅（沪 3,600.39 / 3,555.59 / 1.25%，深 10,519.89 / 10,310.05 / 2.00%，创 2,250.14 / 2,189.33 / 2.72%，科创50 1,266.81 / 1,219.84 / 3.72%，北证50 796.41 / 768.51 / 3.50%）、沪深北分项成交额（5,563.86 + 6,701.11 + 86.23 = 12,351.20 亿）<br>
+    ⑥ 东方财富涨跌停炸板池接口 —— <a href="https://push2ex.eastmoney.com" target="_blank" rel="noopener">push2ex.eastmoney.com</a> —— 涨停池 24 只（封单 / 成交额 / 换手 / 炸板次数 / 连板数 / 首次封板时间明细）、跌停池 66 只（行业分布：汽车零部 8 / 房地产开发 6 / 专用设备 5 / IT服务Ⅱ 4）、炸板池 15 只<br>
+    ⑦ 证券时报 12-25 午评 —— <a href="https://www.stcn.com/article/detail/4395596.html" target="_blank" rel="noopener">stcn.com/article/detail/4395596.html</a> —— 午盘沪指 -0.42%（报 3,568.51）、深成指 -1.14%、创业板指 -1.52%；大金融走强、稀土永磁走高（华宏科技 / 盛和资源涨停）、量子科技活跃（恒宝股份 3 连板、天融信 2 连板）、固态电池局部活跃；超 4,600 只个股下跌、成交额逾 7,800 亿元<br>
+    ⑧ 证券时报 12-25 A 股快讯 —— <a href="https://www.stcn.com/article/detail/4395768.html" target="_blank" rel="noopener">stcn.com/article/detail/4395768.html</a>（格尔软件尾盘涨停）、<a href="https://www.stcn.com/article/detail/4395600.html" target="_blank" rel="noopener">4395600</a>（恒宝股份 5 天 4 板、天融信 8 天 4 板）、<a href="https://www.stcn.com/article/detail/4395699.html" target="_blank" rel="noopener">4395699</a>（大金融逆市走强）、<a href="https://www.stcn.com/article/detail/4395227.html" target="_blank" rel="noopener">4395227</a>（央行行长潘功胜与证监会主席吴清会谈，讨论优化中央汇金公司类「平准基金」功能）<br>
+    ⑨ 历史复盘文档 D-1 / D-2 补记 —— <code>ashare/review/2026/12/20261224.html</code>（D-1）、<code>ashare/review/2026/12/20261222.html</code>（D-2 备查）—— 模块 ④ 三段式时间脉络 D-1 数据源、12-24 关键时点与风控纪律逐条复核基准；D-2（12-23）文档缺失，其表现以证券时报 12-23 收评补记并转引自 12-24 复盘文档<br>
+    <span class="warn-text">⚠️ 数据缺口：</span>① <b>12-23（D-2）复盘文档缺失</b> —— D-2 板块表现以证券时报 12-23 收评补记（转引自 12-24 复盘文档），缺失项未做推算；② 东方财富 push2 行情主域本次不可达 —— 申万一级行业口径主力净流入、板块资金流与个股涨跌幅字段缺失，模块 ③ 采用同花顺概念口径；③ 主力资金 TOP3 仅披露同花顺当日公开的前三名；④ 同花顺 news. 与 stock. 两域同源，仅计 1 个来源，已搭配新浪 / 腾讯 / 东方财富 / 证券时报补强；⑤ 两融余额、当日新增机构点评未取得更新值，模块 ⑨ 引用当日收评披露的高盛 / 国信 / 平安证券观点并标注来源；⑥ 金融地产ETF(159933) 成交额仅 599 万元，流动性极低；⑦ 美出口管制法案细则与中方反制落地进展未检索到新增公告。
+  </div>
+
+  <div class="footer">
+    📅 数据日期：2026-12-25（周五收盘）· 下一个交易日：2026-12-28（周一）<br>
+    📊 数据来源：同花顺收评 / 同花顺 ETF收评 / 同花顺快讯接口 / 新浪财经行情与行业概念接口 / 腾讯财经行情接口 / 东方财富涨跌停炸板池接口 / 证券时报 / 历史复盘文档<br>
+    ⚠️ 免责声明：本报告所有数据均来自公开渠道，已做双源交叉核验；口径不同或未取到的数据已明确标注「口径」「缺口」，未以估算值替代缺失项。本报告为市场复盘记录，不构成任何投资建议。
+  </div>
+</body>
+</html>
